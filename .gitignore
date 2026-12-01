@@ -31,6 +31,17 @@
 # Jetbrains Rider personal-layer settings
 *.DotSettings.user
 
+# Jetbrains Rider/IntelliJ project folder
+.idea/
+
+# Claude Code personal settings
+.claude/settings.local.json
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
 # Visual Studio cache directory
 .vs/
 
