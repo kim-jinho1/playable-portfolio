@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>03 천체 데이터 구조 — 설계 한눈에</title>
+<style>
+  body { font-family: "Pretendard", "Malgun Gothic", sans-serif; max-width: 860px; margin: 32px auto; padding: 0 20px; color: #1d2330; line-height: 1.6; }
+  h1 { font-size: 22px; margin-bottom: 4px; }
+  .lead { font-size: 17px; background: #eef3ff; padding: 12px 16px; border-radius: 8px; }
+  h2 { font-size: 18px; margin-top: 32px; border-bottom: 1px solid #dde; padding-bottom: 4px; }
+  .card { border: 1px solid #d5dae6; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+  .card.rec { border: 2px solid #3b6ef5; }
+  .tag { display: inline-block; font-size: 12px; background: #3b6ef5; color: #fff; border-radius: 4px; padding: 1px 6px; margin-left: 6px; }
+  .good::before { content: "좋은 점 · "; font-weight: 600; color: #1a7f4b; }
+  .bad::before { content: "걸리는 점 · "; font-weight: 600; color: #b5452b; }
+  .code { font-size: 12px; color: #778; }
+  svg text { font-family: inherit; }
+  .muted { color: #778; font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>03 천체 데이터 구조</h1>
+<p class="lead">행성·정거장·모항에 도착했을 때 보여 줄 소개 내용을 <b>카드 한 장(데이터 파일)</b>으로 만든다. 새 천체를 늘릴 때는 카드 한 장만 새로 만들면 목록에 저절로 들어간다.</p>
+
+<div class="card rec"><b>확정 (2026-12-01): B안 + 영상 URL.</b> 행성·정거장·모항 카드를 따로 두고, 정거장 세 칸은 정거장 카드에만 있다. 대표 움직이는 그림은 정지 그림 1장 + 영상 주소(mp4)로 담는다. 아래 그림은 게이트 때의 A안 그림이며, 정거장 칸 위치만 다르다.</div>
+
+<h2>구조 그림 (게이트 당시 추천안 A)</h2>
+<svg viewBox="0 0 820 300" width="100%" role="img" aria-label="천체 카드 구조">
+  <rect x="10" y="20" width="250" height="260" rx="10" fill="#f4f6fb" stroke="#99a"/>
+  <text x="135" y="45" text-anchor="middle" font-weight="700">천체 목록</text>
+  <text x="135" y="62" text-anchor="middle" font-size="11" fill="#778">CelestialCatalogSO</text>
+  <text x="30" y="95">· 모항</text><text x="30" y="120">· 모험가 RPG</text><text x="30" y="145">· 언리얼 로그라이크</text>
+  <text x="30" y="170">· Liege &amp; Rise</text><text x="30" y="195">· 스페이스 서바이벌</text><text x="30" y="220">· AI 파이프라인 정거장</text>
+  <text x="30" y="258" font-size="12" fill="#3b6ef5">카드를 만들거나 지우면 자동 갱신</text>
+  <line x1="260" y1="150" x2="320" y2="150" stroke="#99a" marker-end="url(#a)"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#99a"/></marker></defs>
+  <rect x="320" y="20" width="230" height="260" rx="10" fill="#fff" stroke="#3b6ef5" stroke-width="2"/>
+  <text x="435" y="45" text-anchor="middle" font-weight="700">천체 카드 한 장</text>
+  <text x="435" y="62" text-anchor="middle" font-size="11" fill="#778">CelestialBodySO</text>
+  <text x="340" y="92">종류 (행성/정거장/모항)</text><text x="340" y="117">프로젝트 이름</text>
+  <text x="340" y="142">한 줄 소개 (장르·엔진·인원·기간)</text><text x="340" y="167">대표 이미지 / GIF</text>
+  <text x="340" y="192">핵심 3줄</text><text x="340" y="217">링크 목록 (있는 것만)</text>
+  <text x="340" y="250" fill="#b5452b">정거장 칸 ▸</text>
+  <line x1="550" y1="245" x2="600" y2="245" stroke="#b5452b" marker-end="url(#a)"/>
+  <rect x="600" y="170" width="210" height="110" rx="10" fill="#fff6f2" stroke="#b5452b" stroke-dasharray="5 3"/>
+  <text x="705" y="192" text-anchor="middle" font-weight="700">정거장일 때만 보임</text>
+  <text x="615" y="217">단계 도식 (그림 + 단계 이름)</text><text x="615" y="242">적용 결과</text><text x="615" y="267">사람이 개입한 지점</text>
+</svg>
+
+<h2>정거장은 일반 행성과 같은 구조로 되나?</h2>
+<p><b>그대로는 안 된다.</b> 단계 도식은 그림+단계 목록, 개입 지점은 여러 줄 목록이라 "핵심 3줄"에 섞으면 화면이 구분하지 못한다. 하지만 <b>같은 카드에 정거장 전용 칸을 덧붙이는 정도로 충분</b>하다 — 카드 종류를 따로 나눌 필요는 없다.</p>
+
+<h2>세 가지 안</h2>
+<div class="card rec"><b>A. 카드 한 종류 + 정거장 칸 덧붙이기</b><span class="tag">추천</span>
+  <div class="good">카드가 한 종류라 이후 화면·목록이 단순하다. 종류를 바꿔도 카드를 다시 만들 필요 없다.</div>
+  <div class="bad">행성 카드에도 (숨겨진) 빈 정거장 칸이 있다.</div></div>
+<div class="card"><b>B. 행성 카드 / 정거장 카드 / 모항 카드를 따로</b>
+  <div class="good">정거장 칸은 정거장 카드에만 있다.</div>
+  <div class="bad">종류를 바꾸려면 카드를 새로 만들어야 하고, 행성·모항 카드는 사실상 똑같다.</div></div>
+<div class="card"><b>C. 블록을 자유롭게 쌓는 카드</b>
+  <div class="good">천체마다 구성을 마음대로 바꿀 수 있다.</div>
+  <div class="bad">블록 추가 화면을 따로 만들어야 해서 지금 요구에 비해 과하다.</div></div>
+<p><b>추천 이유:</b> 항목이 정해져 있고 정거장만 세 칸 더 있는 수준이라 A가 가장 가볍고, 나중에 다른 천체에도 그 칸이 필요하면 보이는 조건만 바꾸면 된다.</p>
+
+<h2>내가 정할 것</h2>
+<ol>
+  <li>설계안: A / B / C</li>
+  <li>대표 GIF를 어떤 형태로 담을까? (웹 빌드의 Unity는 GIF 파일을 직접 재생하지 못한다)
+    <ul><li><b>그림 여러 장 + 초당 장수</b> (추천) — 웹에서 바로 재생, 대신 장수만큼 용량</li>
+        <li><b>영상 주소(mp4 URL)</b> — 용량 작음, 대신 영상을 외부(예: GitHub Pages)에 따로 올려야 함</li>
+        <li><b>지금은 정지 그림 하나만</b> — 움직이는 그림은 나중에</li></ul></li>
+</ol>
+
+<p class="muted">원본: Docs/features/celestial-data/spec.md · design.md</p>
+</body>
+</html>

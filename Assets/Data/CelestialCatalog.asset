@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d6f2f344f7e96c42b5109b34546a3b2, type: 3}
+  m_Name: CelestialCatalog
+  m_EditorClassIdentifier: PlayablePortfolio.Runtime::Scripts.Runtime.CelestialBodies.CelestialCatalogSO
+  bodies:
+  - {fileID: 11400000, guid: 7b03e13eb6b1b7a46bd9fbdf9843f62f, type: 2}
+  - {fileID: 11400000, guid: d8fa20619e738ec42bbe4691ed2d4b6e, type: 2}
+  - {fileID: 11400000, guid: fd7b457bd902ff444b54416eafb1e8cc, type: 2}
+  - {fileID: 11400000, guid: 61a91e9b1c8e76c4ba58ce8f671f4d6e, type: 2}
+  - {fileID: 11400000, guid: 6da6c9b872b3dad4cbf2e52db15af877, type: 2}
+  - {fileID: 11400000, guid: ae0254594c1c4fb4c9c4a0beef4e975d, type: 2}

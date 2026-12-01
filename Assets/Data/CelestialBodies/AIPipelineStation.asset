@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d13ffc3e494622f45b40104b3097663b, type: 3}
+  m_Name: AIPipelineStation
+  m_EditorClassIdentifier: PlayablePortfolio.Runtime::Scripts.Runtime.CelestialBodies.StationSO
+  <ProjectName>k__BackingField: "[\uC784\uC2DC] AI \uD30C\uC774\uD504\uB77C\uC778
+    \uC815\uAC70\uC7A5"
+  <Info>k__BackingField:
+    <Genre>k__BackingField: "[\uC784\uC2DC] \uAC1C\uBC1C \uD30C\uC774\uD504\uB77C\uC778"
+    <Engine>k__BackingField: "[\uC784\uC2DC] Claude Code + Unity"
+    <TeamSize>k__BackingField: "[\uC784\uC2DC] 1\uC778"
+    <Period>k__BackingField: "[\uC784\uC2DC] \uAE30\uAC04"
+  <HeroImage>k__BackingField: {fileID: 0}
+  <HeroVideoUrl>k__BackingField: 
+  <Highlights>k__BackingField:
+  - "[\uC784\uC2DC] AI \uD30C\uC774\uD504\uB77C\uC778 \uC815\uAC70\uC7A5 \uD575\uC2EC
+    1"
+  - "[\uC784\uC2DC] AI \uD30C\uC774\uD504\uB77C\uC778 \uC815\uAC70\uC7A5 \uD575\uC2EC
+    2"
+  - "[\uC784\uC2DC] AI \uD30C\uC774\uD504\uB77C\uC778 \uC815\uAC70\uC7A5 \uD575\uC2EC
+    3"
+  <Links>k__BackingField:
+  - <Label>k__BackingField: GitHub
+    <Url>k__BackingField: https://example.com/placeholder
+  <StepDiagram>k__BackingField: {fileID: 0}
+  <Steps>k__BackingField:
+  - "[\uC784\uC2DC] \uB2E8\uACC4 1"
+  - "[\uC784\uC2DC] \uB2E8\uACC4 2"
+  - "[\uC784\uC2DC] \uB2E8\uACC4 3"
+  <AppliedResult>k__BackingField: "[\uC784\uC2DC] \uC801\uC6A9 \uACB0\uACFC"
+  <HumanInterventions>k__BackingField:
+  - "[\uC784\uC2DC] \uAC1C\uC785 \uC9C0\uC810 1"
+  - "[\uC784\uC2DC] \uAC1C\uC785 \uC9C0\uC810 2"

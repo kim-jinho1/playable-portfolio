@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d99f22a0700cbf4fa137052cfe52cd8, type: 3}
+  m_Name: SpaceSurvival
+  m_EditorClassIdentifier: PlayablePortfolio.Runtime::Scripts.Runtime.CelestialBodies.PlanetSO
+  <ProjectName>k__BackingField: "[\uC784\uC2DC] \uC2A4\uD398\uC774\uC2A4 \uC11C\uBC14\uC774\uBC8C"
+  <Info>k__BackingField:
+    <Genre>k__BackingField: "[\uC784\uC2DC] \uC11C\uBC14\uC774\uBC8C"
+    <Engine>k__BackingField: "[\uC784\uC2DC] \uC5D4\uC9C4"
+    <TeamSize>k__BackingField: "[\uC784\uC2DC] \uC778\uC6D0"
+    <Period>k__BackingField: "[\uC784\uC2DC] \uAE30\uAC04"
+  <HeroImage>k__BackingField: {fileID: 0}
+  <HeroVideoUrl>k__BackingField: 
+  <Highlights>k__BackingField:
+  - "[\uC784\uC2DC] \uC2A4\uD398\uC774\uC2A4 \uC11C\uBC14\uC774\uBC8C \uD575\uC2EC
+    1"
+  - "[\uC784\uC2DC] \uC2A4\uD398\uC774\uC2A4 \uC11C\uBC14\uC774\uBC8C \uD575\uC2EC
+    2"
+  - "[\uC784\uC2DC] \uC2A4\uD398\uC774\uC2A4 \uC11C\uBC14\uC774\uBC8C \uD575\uC2EC
+    3"
+  <Links>k__BackingField:
+  - <Label>k__BackingField: GitHub
+    <Url>k__BackingField: https://example.com/placeholder
