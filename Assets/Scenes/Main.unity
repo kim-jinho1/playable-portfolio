@@ -1268,7 +1268,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -5175,6 +5175,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4151427738116435635, guid: abe0efc9b12e1cc4e82b6e255bce9b4f, type: 3}
   m_PrefabInstance: {fileID: 801008314}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &801008316 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4715229806260822363, guid: abe0efc9b12e1cc4e82b6e255bce9b4f, type: 3}
+  m_PrefabInstance: {fileID: 801008314}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e812f1b1fca65745b58de19b3e34fcc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PlayablePortfolio.Runtime::Scripts.Runtime.CelestialBodies.CelestialBody
 --- !u!1 &859486927
 GameObject:
   m_ObjectHideFlags: 0
@@ -5221,6 +5232,52 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PlayablePortfolio.Runtime::Scripts.Runtime.CelestialBodies.YAxisRotator
   <DegreesPerSecond>k__BackingField: 0.8
+--- !u!1 &883765091
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 883765093}
+  - component: {fileID: 883765092}
+  m_Layer: 0
+  m_Name: ProbeInput
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &883765092
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 883765091}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65b49e8947a3def4989f4a5a9c5cd854, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PlayablePortfolio.Runtime::Scripts.Runtime.Probes.CelestialBodyPicker
+  pickCamera: {fileID: 924265089}
+  maxRayDistance: 500
+--- !u!4 &883765093
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 883765091}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &924265087
 GameObject:
   m_ObjectHideFlags: 0
@@ -5483,6 +5540,71 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7567155564005419143, guid: eafbbd559e221a84abe0a05303fc9712, type: 3}
   m_PrefabInstance: {fileID: 1553556252}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1646963484
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1096293941871608686, guid: aa8ad15736df3c2419235001894e0fe0, type: 3}
+      propertyPath: m_Name
+      value: Probe
+      objectReference: {fileID: 0}
+    - target: {fileID: 2046837359344576254, guid: aa8ad15736df3c2419235001894e0fe0, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2046837359344576254, guid: aa8ad15736df3c2419235001894e0fe0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.3239639
+      objectReference: {fileID: 0}
+    - target: {fileID: 2046837359344576254, guid: aa8ad15736df3c2419235001894e0fe0, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -26
+      objectReference: {fileID: 0}
+    - target: {fileID: 2046837359344576254, guid: aa8ad15736df3c2419235001894e0fe0, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2046837359344576254, guid: aa8ad15736df3c2419235001894e0fe0, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2046837359344576254, guid: aa8ad15736df3c2419235001894e0fe0, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2046837359344576254, guid: aa8ad15736df3c2419235001894e0fe0, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2046837359344576254, guid: aa8ad15736df3c2419235001894e0fe0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2046837359344576254, guid: aa8ad15736df3c2419235001894e0fe0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2046837359344576254, guid: aa8ad15736df3c2419235001894e0fe0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7906165285190244698, guid: aa8ad15736df3c2419235001894e0fe0, type: 3}
+      propertyPath: picker
+      value: 
+      objectReference: {fileID: 883765092}
+    - target: {fileID: 7906165285190244698, guid: aa8ad15736df3c2419235001894e0fe0, type: 3}
+      propertyPath: startBody
+      value: 
+      objectReference: {fileID: 801008316}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: aa8ad15736df3c2419235001894e0fe0, type: 3}
 --- !u!1001 &1719232085
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5833,3 +5955,5 @@ SceneRoots:
   - {fileID: 924265090}
   - {fileID: 2113651757}
   - {fileID: 31033051}
+  - {fileID: 883765093}
+  - {fileID: 1646963484}
