@@ -1,0 +1,6 @@
+{
+  "pipeline": "1.1.0",
+  "mode": "build",
+  "engine": "unity",
+  "commit": "never"
+}
