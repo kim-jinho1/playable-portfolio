@@ -36,7 +36,7 @@
 
 ## 완료 조건
 - [x] 자동 검증: 컴파일, EditMode 테스트(모든 천체 에셋 필수값 · 카탈로그 누락 없음)
-- [ ] 확인 (W-012)
+- [x] 확인 (W-012)
 
 | R-ID | 방법 | 기준 | 결과 |
 |---|---|---|---|
@@ -46,7 +46,7 @@
 | R4 | 증명 + 테스트 | 자동 수집이 삭제 시 목록을 다시 만듦 | 통과: Catalog_FollowsAssetCreateAndDelete |
 | R5 | 테스트 | 6개 에셋 존재, 이름·종류·핵심 3줄 채워짐 | 통과: ExpectedBodies_Exist, AllBodies_HaveRequiredFields |
 | R6 | 증명 | 링크 0개여도 테스트 통과 | HomePort 링크 0개로 테스트 통과 |
-| 인스펙터 사용감 | 시연 | 사용자 확인 대기 | 사용자 확인 대기 |
+| 인스펙터 사용감 | 시연 | 시연 순서 1·2 | 사용자 확인함 (2026-12-01) |
 
 시연 순서:
 1. `Assets/Data/CelestialBodies/`에서 `AIPipelineStation`을 열어 정거장 세 칸이 보이는지, `AdventurerRPG`에는 없는지 본다.
