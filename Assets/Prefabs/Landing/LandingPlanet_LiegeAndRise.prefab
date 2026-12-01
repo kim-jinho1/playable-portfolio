@@ -1,0 +1,187 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2295838788332080697
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6660243906776706165}
+  m_Layer: 0
+  m_Name: Visual
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6660243906776706165
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2295838788332080697}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.57357645, z: 0, w: 0.81915206}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 24.011238, y: 24.011238, z: 24.011238}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3836881368306939453}
+  m_Father: {fileID: 7635565316332948295}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &5377886636151724404
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7635565316332948295}
+  - component: {fileID: 1806714675323545667}
+  m_Layer: 0
+  m_Name: LandingPlanet_LiegeAndRise
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7635565316332948295
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5377886636151724404}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 6660243906776706165}
+  - {fileID: 5352514412092778290}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1806714675323545667
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5377886636151724404}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81c50cf502ef47f4cb68dab2fd899210, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PlayablePortfolio.Runtime::Scripts.Runtime.Landing.LandingPlanet
+  <SurfaceRadius>k__BackingField: 12
+  landingPoint: {fileID: 5352514412092778290}
+--- !u!1 &8218902362688690610
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5352514412092778290}
+  m_Layer: 0
+  m_Name: LandingPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5352514412092778290
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8218902362688690610}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.1305262, y: -0, z: 0, w: 0.9914449}
+  m_LocalPosition: {x: 0, y: 11.59111, z: -3.1058288}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7635565316332948295}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &3654088613702046166
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6660243906776706165}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 7d56d0e625888064d81982d0aaab1ff3, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 26.662155
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7d56d0e625888064d81982d0aaab1ff3, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 26.662155
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7d56d0e625888064d81982d0aaab1ff3, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 26.662155
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7d56d0e625888064d81982d0aaab1ff3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.00003137058
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7d56d0e625888064d81982d0aaab1ff3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.00014445723
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7d56d0e625888064d81982d0aaab1ff3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.0008450986
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7d56d0e625888064d81982d0aaab1ff3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7d56d0e625888064d81982d0aaab1ff3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7d56d0e625888064d81982d0aaab1ff3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7d56d0e625888064d81982d0aaab1ff3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7d56d0e625888064d81982d0aaab1ff3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7d56d0e625888064d81982d0aaab1ff3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7d56d0e625888064d81982d0aaab1ff3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 7d56d0e625888064d81982d0aaab1ff3, type: 3}
+      propertyPath: m_Name
+      value: Planet_8
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7d56d0e625888064d81982d0aaab1ff3, type: 3}
+--- !u!4 &3836881368306939453 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7d56d0e625888064d81982d0aaab1ff3, type: 3}
+  m_PrefabInstance: {fileID: 3654088613702046166}
+  m_PrefabAsset: {fileID: 0}

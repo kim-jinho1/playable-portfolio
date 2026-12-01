@@ -3,6 +3,7 @@
     "rootNamespace": "Tests.EditMode",
     "references": [
         "PlayablePortfolio.Runtime",
+        "Unity.Cinemachine",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

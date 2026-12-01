@@ -10,6 +10,7 @@ namespace Scripts.Runtime.Probes
     /// <summary>
     /// 화면을 클릭하거나 터치한 곳의 천체를 찾아 알리는 컴포넌트입니다.
     /// 마우스 · 펜 · 터치를 모두 Pointer 입력 하나로 받고, 누른 손을 뗄 때 한 번 판정합니다.
+    /// 꺼져 있는 동안 누른 손은 켜진 뒤에 떼도 고르지 않으므로, 다른 화면에서 누른 입력이 넘어오지 않습니다.
     /// </summary>
     public class CelestialBodyPicker : MonoBehaviour
     {
@@ -22,6 +23,7 @@ namespace Scripts.Runtime.Probes
         private readonly Dictionary<Collider, CelestialBody> _bodiesByCollider = new();
         private InputAction _pressAction;
         private InputAction _positionAction;
+        private bool _isPressTracked;                                   // 켜진 동안 눌러서 뗄 때 고를 입력인지
 
         public event Action<CelestialBody> OnPicked;                    // 천체를 고름
 
@@ -50,6 +52,7 @@ namespace Scripts.Runtime.Probes
 
         private void OnDisable()
         {
+            _isPressTracked = false;
             _pressAction?.Disable();
             _positionAction?.Disable();
         }
@@ -62,8 +65,16 @@ namespace Scripts.Runtime.Probes
 
         private void Update()
         {
+            if (_pressAction.WasPressedThisFrame())
+            {
+                _isPressTracked = true;
+            }
             if (!_pressAction.WasReleasedThisFrame())
                 return;
+            if (!_isPressTracked)
+                return;
+
+            _isPressTracked = false;
             if (pickCamera == null)
                 return;
             if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
