@@ -1,0 +1,50 @@
+[6.39] land_AdventurerRPG picked; state=WarpingIn pickerEnabled=False button=False
+[8.39] land_AdventurerRPG LANDED in 2.00s arrivalsDelta=1 arrivedBody=AdventurerRPG current=AdventurerRPG activePlanets=1(LandingPlanet_AdventurerRPG) roverRadius=12.000 button=True pickerEnabled=False
+[8.99] land_AdventurerRPG return pressed; state=WarpingOut button=False
+[10.49] land_AdventurerRPG BACK IN SPACE in 1.50s probeToArrival=0.000 current=AdventurerRPG activePlanets=0 pickerEnabled=True button=False arrivalsTotal=1
+[10.90] land_UnrealRoguelike picked; state=WarpingIn pickerEnabled=False button=False
+[12.90] land_UnrealRoguelike LANDED in 2.00s arrivalsDelta=1 arrivedBody=UnrealRoguelike current=UnrealRoguelike activePlanets=1(LandingPlanet_UnrealRoguelike) roverRadius=12.000 button=True pickerEnabled=False
+[13.50] land_UnrealRoguelike return pressed; state=WarpingOut button=False
+[15.00] land_UnrealRoguelike BACK IN SPACE in 1.50s probeToArrival=0.000 current=UnrealRoguelike activePlanets=0 pickerEnabled=True button=False arrivalsTotal=2
+[15.40] land_LiegeAndRise picked; state=WarpingIn pickerEnabled=False button=False
+[17.45] land_LiegeAndRise LANDED in 2.04s arrivalsDelta=1 arrivedBody=LiegeAndRise current=LiegeAndRise activePlanets=1(LandingPlanet_LiegeAndRise) roverRadius=12.000 button=True pickerEnabled=False
+[18.05] land_LiegeAndRise return pressed; state=WarpingOut button=False
+[19.56] land_LiegeAndRise BACK IN SPACE in 1.51s probeToArrival=0.000 current=LiegeAndRise activePlanets=0 pickerEnabled=True button=False arrivalsTotal=3
+[19.96] land_SpaceSurvival picked; state=WarpingIn pickerEnabled=False button=False
+[21.97] land_SpaceSurvival LANDED in 2.00s arrivalsDelta=1 arrivedBody=SpaceSurvival current=SpaceSurvival activePlanets=1(LandingPlanet_SpaceSurvival) roverRadius=12.000 button=True pickerEnabled=False
+[22.57] land_SpaceSurvival return pressed; state=WarpingOut button=False
+[24.07] land_SpaceSurvival BACK IN SPACE in 1.50s probeToArrival=0.000 current=SpaceSurvival activePlanets=0 pickerEnabled=True button=False arrivalsTotal=4
+[24.47] land_AIPipelineStation picked; state=WarpingIn pickerEnabled=False button=False
+[26.47] land_AIPipelineStation LANDED in 2.00s arrivalsDelta=1 arrivedBody=AIPipelineStation current=AIPipelineStation activePlanets=1(LandingPlanet_AIPipelineStation) roverRadius=12.000 button=True pickerEnabled=False
+[27.08] land_AIPipelineStation return pressed; state=WarpingOut button=False
+[28.58] land_AIPipelineStation BACK IN SPACE in 1.50s probeToArrival=0.000 current=AIPipelineStation activePlanets=0 pickerEnabled=True button=False arrivalsTotal=5
+[28.98] land_HomePort picked; state=WarpingIn pickerEnabled=False button=False
+[30.98] land_HomePort LANDED in 2.00s arrivalsDelta=1 arrivedBody=HomePort current=HomePort activePlanets=1(LandingPlanet_HomePort) roverRadius=12.000 button=True pickerEnabled=False
+[31.59] land_HomePort return pressed; state=WarpingOut button=False
+[33.09] land_HomePort BACK IN SPACE in 1.50s probeToArrival=0.000 current=HomePort activePlanets=0 pickerEnabled=True button=False arrivalsTotal=6
+[33.09] PORTRAIT PASS
+[33.39] port_AdventurerRPG picked; state=WarpingIn pickerEnabled=False button=False
+[35.39] port_AdventurerRPG LANDED in 2.00s arrivalsDelta=1 arrivedBody=AdventurerRPG current=AdventurerRPG activePlanets=1(LandingPlanet_AdventurerRPG) roverRadius=12.000 button=True pickerEnabled=False
+[35.99] port_AdventurerRPG return pressed; state=WarpingOut button=False
+[37.50] port_AdventurerRPG BACK IN SPACE in 1.50s probeToArrival=0.000 current=AdventurerRPG activePlanets=0 pickerEnabled=True button=False arrivalsTotal=7
+[37.90] port_UnrealRoguelike picked; state=WarpingIn pickerEnabled=False button=False
+[39.90] port_UnrealRoguelike LANDED in 2.00s arrivalsDelta=1 arrivedBody=UnrealRoguelike current=UnrealRoguelike activePlanets=1(LandingPlanet_UnrealRoguelike) roverRadius=12.000 button=True pickerEnabled=False
+[40.50] port_UnrealRoguelike return pressed; state=WarpingOut button=False
+[42.01] port_UnrealRoguelike BACK IN SPACE in 1.50s probeToArrival=0.000 current=UnrealRoguelike activePlanets=0 pickerEnabled=True button=False arrivalsTotal=8
+[42.41] port_LiegeAndRise picked; state=WarpingIn pickerEnabled=False button=False
+[44.41] port_LiegeAndRise LANDED in 2.00s arrivalsDelta=1 arrivedBody=LiegeAndRise current=LiegeAndRise activePlanets=1(LandingPlanet_LiegeAndRise) roverRadius=12.000 button=True pickerEnabled=False
+[45.01] port_LiegeAndRise return pressed; state=WarpingOut button=False
+[46.51] port_LiegeAndRise BACK IN SPACE in 1.50s probeToArrival=0.000 current=LiegeAndRise activePlanets=0 pickerEnabled=True button=False arrivalsTotal=9
+[46.92] port_SpaceSurvival picked; state=WarpingIn pickerEnabled=False button=False
+[48.92] port_SpaceSurvival LANDED in 2.00s arrivalsDelta=1 arrivedBody=SpaceSurvival current=SpaceSurvival activePlanets=1(LandingPlanet_SpaceSurvival) roverRadius=12.000 button=True pickerEnabled=False
+[49.53] port_SpaceSurvival return pressed; state=WarpingOut button=False
+[51.03] port_SpaceSurvival BACK IN SPACE in 1.50s probeToArrival=0.000 current=SpaceSurvival activePlanets=0 pickerEnabled=True button=False arrivalsTotal=10
+[51.43] port_AIPipelineStation picked; state=WarpingIn pickerEnabled=False button=False
+[53.43] port_AIPipelineStation LANDED in 2.00s arrivalsDelta=1 arrivedBody=AIPipelineStation current=AIPipelineStation activePlanets=1(LandingPlanet_AIPipelineStation) roverRadius=12.000 button=True pickerEnabled=False
+[54.03] port_AIPipelineStation return pressed; state=WarpingOut button=False
+[55.54] port_AIPipelineStation BACK IN SPACE in 1.50s probeToArrival=0.000 current=AIPipelineStation activePlanets=0 pickerEnabled=True button=False arrivalsTotal=11
+[55.94] port_HomePort picked; state=WarpingIn pickerEnabled=False button=False
+[57.94] port_HomePort LANDED in 2.00s arrivalsDelta=1 arrivedBody=HomePort current=HomePort activePlanets=1(LandingPlanet_HomePort) roverRadius=12.000 button=True pickerEnabled=False
+[58.54] port_HomePort return pressed; state=WarpingOut button=False
+[60.05] port_HomePort BACK IN SPACE in 1.50s probeToArrival=0.000 current=HomePort activePlanets=0 pickerEnabled=True button=False arrivalsTotal=12
+[60.05] DONE

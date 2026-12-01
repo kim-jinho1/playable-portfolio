@@ -1,0 +1,174 @@
+<title>워프와 착륙 설계 고르기</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column of decisions; each decision = question, preview images, two-line option cards, recommendation */
+:root{
+  --bg:#f3f4f8; --surface:#ffffff; --fg:#161a2b; --muted:#5b6178; --line:#d9dcea;
+  --accent:#4a4fd8; --accent-soft:#e6e7fb; --pick:#0f7a5a; --pick-soft:#dff3ea;
+  --font-body:"IBM Plex Sans KR",system-ui,"Malgun Gothic",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0b0d18; --surface:#141729; --fg:#e7e9f5; --muted:#9aa0bd; --line:#262a44;
+  --accent:#9ea2ff; --accent-soft:#23264a; --pick:#5fd3a8; --pick-soft:#12302a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0b0d18; --surface:#141729; --fg:#e7e9f5; --muted:#9aa0bd; --line:#262a44;
+  --accent:#9ea2ff; --accent-soft:#23264a; --pick:#5fd3a8; --pick-soft:#12302a; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+.wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:48px}
+h1,h2,h3{text-wrap:balance;margin:0;line-height:1.3}
+h1{font-size:1.9rem;font-weight:700}
+h2{font-size:1.35rem;font-weight:700}
+h3{font-size:1rem;font-weight:700}
+p{margin:0;max-width:68ch}
+.lede{font-size:1.1rem;color:var(--muted)}
+.eyebrow{font-family:var(--font-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+header{display:flex;flex-direction:column;gap:12px}
+section{display:flex;flex-direction:column;gap:18px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.95rem}
+.flow .step{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px;display:flex;flex-direction:column}
+.flow .step small{font-family:var(--font-mono);font-size:.72rem;color:var(--muted)}
+.flow .arrow{color:var(--muted)}
+figure{margin:0;display:flex;flex-direction:column;gap:6px}
+figure img{width:100%;border-radius:6px;border:1px solid var(--line);display:block}
+figcaption{font-size:.85rem;color:var(--muted)}
+.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.opt{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.opt.rec{border-color:var(--pick);box-shadow:0 0 0 1px var(--pick) inset}
+.tag{align-self:flex-start;font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--pick-soft);color:var(--pick)}
+.opt dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:.93rem}
+.opt dt{color:var(--muted)}
+.opt dd{margin:0}
+.why{background:var(--accent-soft);border-radius:8px;padding:12px 14px;font-size:.95rem}
+.why b{color:var(--accent)}
+.changes{width:100%;border-collapse:collapse;font-size:.93rem}
+.changes th,.changes td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.changes th{color:var(--muted);font-weight:500}
+.tablebox{overflow-x:auto}
+ol.ask{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px}
+footer{font-size:.85rem;color:var(--muted);font-family:var(--font-mono);display:flex;flex-direction:column;gap:2px}
+.pair{display:grid;grid-template-columns:3fr 1fr;gap:12px;align-items:start}
+@media (max-width:640px){.pair{grid-template-columns:1fr}}
+</style>
+
+<div class="wrap">
+<header>
+  <span class="eyebrow">작업 06 · 설계 게이트</span>
+  <h1>행성을 누르면 워프로 날아가 그 행성 위에 내린다</h1>
+  <p class="lede">우주 전체 보기에서 행성을 고르면 약 2초 동안 워프 연출이 나오고, 큰 행성 표면에 선 로버 뒤에서 내려다보는 화면으로 바뀝니다. "우주로 돌아가기"를 누르면 다시 항성계로 돌아옵니다. 아래 세 가지를 골라 주세요.</p>
+</header>
+
+<section>
+  <span class="eyebrow">흐름</span>
+  <div class="flow" role="list">
+    <div class="step" role="listitem">우주 보기<small>행성 클릭만 받음</small></div><span class="arrow">→</span>
+    <div class="step" role="listitem">워프 들어가기<small>약 2초 · 입력 막음</small></div><span class="arrow">→</span>
+    <div class="step" role="listitem">착륙<small>도착 알림 1번 · 돌아가기 버튼</small></div><span class="arrow">→</span>
+    <div class="step" role="listitem">워프 나오기<small>약 1.5초 · 입력 막음</small></div><span class="arrow">→</span>
+    <div class="step" role="listitem">우주 보기<small>탐사선은 다녀온 행성 위</small></div>
+  </div>
+  <p>워프 중에 누른 클릭이나 터치는 끝난 뒤 다음 이동으로 넘어가지 않습니다. 착륙해 있는 동안 화면 터치는 다음 작업(행성 위 주행)이 씁니다.</p>
+</section>
+
+<section>
+  <span class="eyebrow">결정 1</span>
+  <h2>워프를 어떻게 보여 줄까</h2>
+  <figure>
+    <img src="preview/warp_A_replace.png" alt="A안 프레임 6장: 클릭, 카메라가 탐사선 뒤로, 별 줄무늬, 번쩍임, 큰 행성 앞에서 나옴, 착륙">
+    <figcaption>A안 — 워프가 비행을 대신. 줄무늬와 번쩍임은 그림판 목업이고, 실제로는 파티클과 화면 덮개 이미지로 만듭니다.</figcaption>
+  </figure>
+  <figure>
+    <img src="preview/warp_B_overlay.png" alt="B안 프레임 5장: 클릭, 곡선 비행 자취, 번쩍임, 큰 행성으로 내려앉음, 착륙">
+    <figcaption>B안 — 지금 있는 곡선 비행을 빠르게 날고, 도착할 때 번쩍이며 큰 행성으로 바뀜.</figcaption>
+  </figure>
+  <div class="options">
+    <div class="opt rec"><span class="tag">추천</span><h3>A. 워프가 비행을 대신</h3>
+      <dl><dt>좋은 점</dt><dd>어느 행성이든 2초로 같고, 화면 가득 "워프"로 읽힙니다.</dd>
+          <dt>걸리는 점</dt><dd>작업 05의 곡선 비행 코드와 그 테스트를 지웁니다.</dd></dl></div>
+    <div class="opt"><h3>B. 곡선 비행 위에 연출</h3>
+      <dl><dt>좋은 점</dt><dd>05 코드를 그대로 쓰고, 어디로 가는지 경로가 보입니다.</dd>
+          <dt>걸리는 점</dt><dd>먼 행성은 3초 가까이 걸리고, 탐사선이 작아 "빠른 비행"처럼 보입니다.</dd></dl></div>
+  </div>
+  <p class="why"><b>A를 추천하는 이유</b> — 어차피 번쩍이는 순간 큰 착륙 행성으로 바뀌므로, 작은 행성까지 실제로 날아가는 장면은 의미가 적습니다. 2초 안팎 조건도 모든 행성에서 지킵니다.</p>
+  <figure>
+    <img src="preview/return.png" alt="돌아가기 프레임 4장: 착륙 화면, 위로 솟으며 줄무늬, 번쩍임, 항성계 보기">
+    <figcaption>돌아가기는 두 안 모두 같습니다 (약 1.5초).</figcaption>
+  </figure>
+</section>
+
+<section>
+  <span class="eyebrow">결정 2</span>
+  <h2>로버가 돌아다닐 큰 행성을 어떻게 만들까</h2>
+  <p>지금 행성(지름 3.6~8)은 로버(길이 1.4)에 비해 너무 작습니다.</p>
+  <div class="pair">
+    <figure>
+      <img src="preview/landing_sizes.png" alt="반지름 8, 12, 18 착륙 행성과 로버를 줄인 안을 나란히 비교">
+      <figcaption>가로 화면. 왼쪽부터 반지름 8 · 12 · 18, 맨 오른쪽은 로버를 0.1배로 줄여 실제 작은 행성 위에 세운 B안.</figcaption>
+    </figure>
+    <figure>
+      <img src="preview/landing_sizes_portrait.png" alt="같은 네 가지를 세로 화면으로">
+      <figcaption>세로(모바일) 화면, 같은 순서.</figcaption>
+    </figure>
+  </div>
+  <div class="options">
+    <div class="opt rec"><span class="tag">추천</span><h3>A. 큰 착륙 행성으로 바꿔 넣기 (반지름 12)</h3>
+      <dl><dt>좋은 점</dt><dd>항성계 배치·공전은 그대로. 행성마다 전시물을 따로 배치하기 쉽습니다. 한 바퀴 약 75라 전시물 6~8개.</dd>
+          <dt>걸리는 점</dt><dd>착륙 행성 6개를 따로 만들고, 모델을 키워 각진 면이 크게 보입니다.</dd></dl></div>
+    <div class="opt"><h3>B. 로버와 카메라를 줄이기</h3>
+      <dl><dt>좋은 점</dt><dd>실제 그 행성 위에 그대로 내립니다.</dd>
+          <dt>걸리는 점</dt><dd>착륙 중 공전을 멈춰야 하고, 전시물도 아주 작게 만들어야 하며, 행성 클릭과 전시물 탭이 겹칩니다. 화면은 A와 거의 같습니다.</dd></dl></div>
+  </div>
+  <p>그 자리에서 행성을 키우는 방법은 공전·클릭 판정·배치가 함께 바뀌어 제외했습니다. 반지름 8은 휘어짐이 강하고 전시물 4~5개, 18은 거의 평평하게 보입니다.</p>
+  <figure>
+    <img src="preview/landing_all_bodies.png" alt="여섯 천체의 반지름 12 착륙 화면">
+    <figcaption>A안 반지름 12로 여섯 천체에 착륙한 모습. 모항은 기지 옆에 내립니다. AI 정거장은 고리 행성이라 몸통을 표면으로 쓰고 고리는 하늘에 크게 걸립니다(이 각도에선 화면 밖).</figcaption>
+  </figure>
+  <p class="why"><b>A·반지름 12를 추천하는 이유</b> — 항성계를 하나도 건드리지 않고, 다음 작업들이 "멈춰 있는 큰 공" 하나만 다루면 됩니다. 휘어짐도 보이고 전시물 둘 자리도 넉넉합니다.</p>
+</section>
+
+<section>
+  <span class="eyebrow">결정 3</span>
+  <h2>카메라를 무엇으로 움직일까</h2>
+  <div class="options">
+    <div class="opt rec"><span class="tag">추천</span><h3>A. 직접 만든 카메라 부품</h3>
+      <dl><dt>좋은 점</dt><dd>패키지를 늘리지 않아 웹 빌드가 가볍습니다. 공 표면 위에서 "위쪽"을 맞추는 계산을 그대로 씁니다.</dd>
+          <dt>걸리는 점</dt><dd>따라가기·섞기 코드를 직접 씁니다(짧음).</dd></dl></div>
+    <div class="opt"><h3>B. Cinemachine 패키지</h3>
+      <dl><dt>좋은 점</dt><dd>카메라 전환·흔들림 기능이 많습니다.</dd>
+          <dt>걸리는 점</dt><dd>빌드가 커지고, 전환이 번쩍임 뒤에서 일어나 장점이 거의 안 보입니다.</dd></dl></div>
+  </div>
+  <p class="why"><b>결정 (12/1)</b> — 워프는 A(비행 대신), 착륙 행성은 바꿔 넣기 반지름 12, 카메라는 <b>B Cinemachine</b>으로 정했습니다. 앞으로 카메라 전환이 늘어날 것을 고려한 선택입니다.</p>
+</section>
+
+<section>
+  <span class="eyebrow">작업 05에서 바뀌는 것 (A안 기준)</span>
+  <div class="tablebox">
+  <table class="changes">
+    <thead><tr><th>지금</th><th>바뀐 뒤</th></tr></thead>
+    <tbody>
+      <tr><td>곡선 비행과 "다른 행성을 뚫지 않음" 테스트</td><td>지움. 탐사선 1개·외형 교체 검사만 새 테스트로 옮김</td></tr>
+      <tr><td>비행 중 다른 행성을 누르면 방향을 꺾음</td><td>없어짐. 워프 중엔 다른 행성을 고를 수 없음</td></tr>
+      <tr><td>도착 알림</td><td>그대로. 착륙하는 순간 한 번</td></tr>
+      <tr><td>도착한 행성이 공전하면 따라감</td><td>그대로. 우주로 돌아오면 다녀온 행성 위에 서 있음</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">정할 것</span>
+  <ol class="ask">
+    <li>워프 방식: A 워프가 비행을 대신 / B 곡선 비행 위에 연출</li>
+    <li>큰 행성: A 바꿔 넣기 반지름 12 / 반지름 8 / 반지름 18 / B 로버 줄이기</li>
+    <li>카메라: A 직접 만들기 / B Cinemachine</li>
+  </ol>
+</section>
+
+<footer>
+  <span>원본: Docs/features/warp-landing/spec.md · design.md</span>
+  <span>미리보기: Docs/features/warp-landing/preview/</span>
+</footer>
+</div>
