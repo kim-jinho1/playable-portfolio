@@ -1,3 +1,4 @@
+using Scripts.Runtime.Expedition;
 using UnityEngine;
 
 namespace Scripts.Runtime.Landing
@@ -10,6 +11,7 @@ namespace Scripts.Runtime.Landing
     {
         [field: SerializeField, Min(1f)] public float SurfaceRadius { get; private set; } = 12f;   // 중심에서 표면까지 거리
         [SerializeField] private Transform landingPoint;                                            // 위치 = 착륙 방향, 앞 = 로버가 볼 방향
+        [field: SerializeField] public WarpGate Gate { get; private set; }                          // 로버가 나오고 돌아갈 때 들어가는 게이트
 
         /// <summary> 표면 구의 중심 </summary>
         public Vector3 Center => transform.position;
@@ -20,6 +22,7 @@ namespace Scripts.Runtime.Landing
         private void Awake()
         {
             Debug.Assert(landingPoint != null, $"[{nameof(LandingPlanet)}] landingPoint 연결 안 됨: {gameObject.name}", this);
+            Debug.Assert(Gate != null, $"[{nameof(LandingPlanet)}] Gate 연결 안 됨: {gameObject.name}", this);
         }
 
         /// <summary> 표면 위치 · 방향을 월드 위치로 바꿉니다. </summary>

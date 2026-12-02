@@ -96,7 +96,6 @@ namespace Tests.EditMode
             Assert.AreEqual(1, directors.Length, "감독 수가 1이 아님");
             AssertAllReferencesAssigned(directors[0]);
             AssertAllReferencesAssigned(FindInScene<ExpeditionCameraRig>().Single());
-            AssertAllReferencesAssigned(FindInScene<WarpEffects>().Single());
         }
 
         /// <summary> R2 · R9 · R11: 착륙 행성은 6개 천체와 1:1이고, 항성계 밖(카메라 먼 평면 너머)에 있으며 천체 컴포넌트가 없습니다. </summary>
@@ -136,6 +135,45 @@ namespace Tests.EditMode
             }
         }
 
+        /// <summary> R1′ · R7′ · R12: 천체마다 표면에 게이트가 하나, 착륙 행성마다 하나 있고, 게이트 바닥이 표면에서 뜨지 않고 우주 보기 도착 지점이 모델 표면에 닿으며 콜라이더가 없습니다(천체 고르기에 안 걸림). </summary>
+        [Test]
+        public void Gates_OnePerBodyAndLandingPlanet_TouchSurface()
+        {
+            LandingSite site = FindInScene<LandingSite>().Single();
+            SerializedProperty entries = new SerializedObject(site).FindProperty("entries");
+            var gates = new System.Collections.Generic.List<WarpGate>();
+            for (int i = 0; i < entries.arraySize; i++)
+            {
+                SerializedProperty entry = entries.GetArrayElementAtIndex(i);
+                var body = (CelestialBody)entry.FindPropertyRelative("<Body>k__BackingField").objectReferenceValue;
+                var spaceGate = (WarpGate)entry.FindPropertyRelative("<SpaceGate>k__BackingField").objectReferenceValue;
+                var planet = (LandingPlanet)entry.FindPropertyRelative("<Planet>k__BackingField").objectReferenceValue;
+
+                Assert.IsNotNull(spaceGate, $"{body.name}: 우주 보기 게이트가 비어 있음");
+                Assert.IsTrue(spaceGate.transform.IsChildOf(body.transform), $"{body.name}: 게이트가 천체를 따라 공전하지 않음");
+                Assert.AreEqual(1, body.GetComponentsInChildren<WarpGate>(true).Length, $"{body.name}: 게이트가 하나가 아님");
+                Vector3 center = body.transform.position;
+                Assert.LessOrEqual(Vector3.Distance(spaceGate.transform.position, center), MeasureBodySurface(body, spaceGate.transform.position - center) + 0.01f,
+                    $"{body.name}: 게이트 바닥이 표면에서 뜸");
+                Assert.AreEqual(MeasureBodySurface(body, body.ArrivalPoint.position - center), Vector3.Distance(body.ArrivalPoint.position, center), 0.02f,
+                    $"{body.name}: 도착 지점이 표면에서 뜨거나 묻힘");
+
+                Assert.IsNotNull(planet.Gate, $"{planet.name}: 게이트가 비어 있음");
+                Assert.IsTrue(planet.Gate.transform.IsChildOf(planet.transform), $"{planet.name}: 게이트가 착륙 행성 밖에 있음");
+                Assert.LessOrEqual(Vector3.Distance(planet.Gate.transform.position, planet.Center), MeasureSurfaceDistance(planet, (planet.Gate.transform.position - planet.Center).normalized) + 0.01f,
+                    $"{planet.name}: 게이트 바닥이 표면에서 뜸");
+
+                gates.Add(spaceGate);
+                gates.Add(planet.Gate);
+            }
+
+            CollectionAssert.AllItemsAreUnique(gates, "같은 게이트를 두 곳이 씀");
+            foreach (WarpGate gate in gates)
+            {
+                Assert.IsNull(gate.GetComponentInChildren<Collider>(true), $"{gate.name}에 콜라이더가 있음");
+            }
+        }
+
         /// <summary> R3 · R6: 착륙 지점은 표면 반지름 위에 있고, 그 방향의 모델 표면과 맞닿습니다(로버가 뜨거나 묻히지 않음). </summary>
         [Test]
         public void LandingPoints_TouchModelSurface()
@@ -157,13 +195,11 @@ namespace Tests.EditMode
             ExpeditionCameraRig rig = FindInScene<ExpeditionCameraRig>().Single();
             var serialized = new SerializedObject(rig);
             var space = (CinemachineCamera)serialized.FindProperty("spaceCamera").objectReferenceValue;
-            var chase = (CinemachineCamera)serialized.FindProperty("chaseCamera").objectReferenceValue;
             var landed = (CinemachineCamera)serialized.FindProperty("landedCamera").objectReferenceValue;
 
             Assert.AreEqual(new Vector3(0f, 39.09f, -57.80f).ToString("F2"), space.transform.position.ToString("F2"), "우주 보기 위치가 04와 다름");
             Assert.AreEqual(36f, space.transform.eulerAngles.x, 0.01f, "우주 보기 내려다보는 각이 04와 다름");
             Assert.AreEqual(40f, space.Lens.FieldOfView, 0.01f, "우주 보기 시야각이 04와 다름");
-            Assert.Greater((int)space.Priority, (int)chase.Priority);
             Assert.Greater((int)space.Priority, (int)landed.Priority);
         }
 
@@ -193,7 +229,7 @@ namespace Tests.EditMode
                     arrivedBody = arrived;
                 };
 
-                mover.SetFreePose(Vector3.one * 100f, Quaternion.identity);
+                mover.SetFreePose(Vector3.one * 100f, Quaternion.identity, 1f);
                 Assert.IsNull(mover.CurrentBody, "워프 중인데 서 있는 천체가 있음");
                 Assert.AreEqual(0, arrivals, "워프 중 자세만 바꿨는데 도착을 알림");
 
@@ -230,6 +266,28 @@ namespace Tests.EditMode
 
                 Assert.IsNotNull(property.objectReferenceValue, $"{target.GetType().Name}.{property.propertyPath} 연결 안 됨");
             }
+        }
+
+        // 천체 외형 메시에 잠깐 콜라이더를 붙여 바깥에서 레이를 쏴 그 방향 표면까지 거리를 잰다(게이트 메시는 뺀다. 탐사선은 천체 자식이 아님).
+        private static float MeasureBodySurface(CelestialBody body, Vector3 direction)
+        {
+            Vector3 center = body.transform.position;
+            Vector3 dir = direction.normalized;
+            float farthest = -1f;
+            foreach (MeshFilter filter in body.GetComponentsInChildren<MeshFilter>())
+            {
+                if (filter.GetComponentInParent<WarpGate>() != null)
+                    continue;
+
+                var collider = filter.gameObject.AddComponent<MeshCollider>();
+                collider.sharedMesh = filter.sharedMesh;
+                if (collider.Raycast(new Ray(center + dir * 100f, -dir), out RaycastHit hit, 200f))
+                {
+                    farthest = Mathf.Max(farthest, Vector3.Distance(hit.point, center));
+                }
+                Object.DestroyImmediate(collider);
+            }
+            return farthest;
         }
 
         // 착륙 행성은 꺼진 채 저장돼 있으므로, 잠깐 복제해 켜고 모델 메시에 레이를 쏴 표면까지 거리를 잰다.

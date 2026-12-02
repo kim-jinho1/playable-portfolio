@@ -32,6 +32,7 @@ Transform:
   m_Children:
   - {fileID: 2506155576001283468}
   - {fileID: 6883699929519189427}
+  - {fileID: 4032628568182708306}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &3189929181950227408
@@ -48,6 +49,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: PlayablePortfolio.Runtime::Scripts.Runtime.Landing.LandingPlanet
   <SurfaceRadius>k__BackingField: 12
   landingPoint: {fileID: 6883699929519189427}
+  <Gate>k__BackingField: {fileID: 2102526994725933405}
 --- !u!1 &2356980981929239483
 GameObject:
   m_ObjectHideFlags: 0
@@ -111,6 +113,79 @@ Transform:
   - {fileID: 5008020959076896336}
   m_Father: {fileID: 8534015914498850463}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1108425207414492628
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8534015914498850463}
+    m_Modifications:
+    - target: {fileID: 516091791595929707, guid: 59a75aab103d02843b5292aa820457ce, type: 3}
+      propertyPath: m_Name
+      value: WarpGate
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077776964622538118, guid: 59a75aab103d02843b5292aa820457ce, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 4.897409
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077776964622538118, guid: 59a75aab103d02843b5292aa820457ce, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 9.26695
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077776964622538118, guid: 59a75aab103d02843b5292aa820457ce, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -5.4103384
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077776964622538118, guid: 59a75aab103d02843b5292aa820457ce, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.80395794
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077776964622538118, guid: 59a75aab103d02843b5292aa820457ce, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.32195005
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077776964622538118, guid: 59a75aab103d02843b5292aa820457ce, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.4964578
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077776964622538118, guid: 59a75aab103d02843b5292aa820457ce, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.059409466
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077776964622538118, guid: 59a75aab103d02843b5292aa820457ce, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077776964622538118, guid: 59a75aab103d02843b5292aa820457ce, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077776964622538118, guid: 59a75aab103d02843b5292aa820457ce, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 59a75aab103d02843b5292aa820457ce, type: 3}
+--- !u!114 &2102526994725933405 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1318507900037536905, guid: 59a75aab103d02843b5292aa820457ce, type: 3}
+  m_PrefabInstance: {fileID: 1108425207414492628}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd43eac0792689e4184d1d51aec87c2f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PlayablePortfolio.Runtime::Scripts.Runtime.Expedition.WarpGate
+--- !u!4 &4032628568182708306 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4077776964622538118, guid: 59a75aab103d02843b5292aa820457ce, type: 3}
+  m_PrefabInstance: {fileID: 1108425207414492628}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &4758802848211282363
 PrefabInstance:
   m_ObjectHideFlags: 0

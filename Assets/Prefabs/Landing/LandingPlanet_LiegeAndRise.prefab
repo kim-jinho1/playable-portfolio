@@ -64,6 +64,7 @@ Transform:
   m_Children:
   - {fileID: 6660243906776706165}
   - {fileID: 5352514412092778290}
+  - {fileID: 1111547413938762754}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1806714675323545667
@@ -80,6 +81,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: PlayablePortfolio.Runtime::Scripts.Runtime.Landing.LandingPlanet
   <SurfaceRadius>k__BackingField: 12
   landingPoint: {fileID: 5352514412092778290}
+  <Gate>k__BackingField: {fileID: 2717474889052372237}
 --- !u!1 &8218902362688690610
 GameObject:
   m_ObjectHideFlags: 0
@@ -185,3 +187,76 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7d56d0e625888064d81982d0aaab1ff3, type: 3}
   m_PrefabInstance: {fileID: 3654088613702046166}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &4033588026994729348
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7635565316332948295}
+    m_Modifications:
+    - target: {fileID: 516091791595929707, guid: 59a75aab103d02843b5292aa820457ce, type: 3}
+      propertyPath: m_Name
+      value: WarpGate
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077776964622538118, guid: 59a75aab103d02843b5292aa820457ce, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 5.7272086
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077776964622538118, guid: 59a75aab103d02843b5292aa820457ce, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 10.126366
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077776964622538118, guid: 59a75aab103d02843b5292aa820457ce, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -2.7133522
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077776964622538118, guid: 59a75aab103d02843b5292aa820457ce, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.6564289
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077776964622538118, guid: 59a75aab103d02843b5292aa820457ce, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.26287112
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077776964622538118, guid: 59a75aab103d02843b5292aa820457ce, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.7020976
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077776964622538118, guid: 59a75aab103d02843b5292aa820457ce, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.08401769
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077776964622538118, guid: 59a75aab103d02843b5292aa820457ce, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077776964622538118, guid: 59a75aab103d02843b5292aa820457ce, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077776964622538118, guid: 59a75aab103d02843b5292aa820457ce, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 59a75aab103d02843b5292aa820457ce, type: 3}
+--- !u!4 &1111547413938762754 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4077776964622538118, guid: 59a75aab103d02843b5292aa820457ce, type: 3}
+  m_PrefabInstance: {fileID: 4033588026994729348}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2717474889052372237 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1318507900037536905, guid: 59a75aab103d02843b5292aa820457ce, type: 3}
+  m_PrefabInstance: {fileID: 4033588026994729348}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd43eac0792689e4184d1d51aec87c2f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PlayablePortfolio.Runtime::Scripts.Runtime.Expedition.WarpGate

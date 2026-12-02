@@ -3,13 +3,12 @@ using UnityEngine;
 namespace Scripts.Runtime.Expedition
 {
     /// <summary>
-    /// 워프 한 번의 시간 흐름을 단계와 진행률로 바꾸는 클래스입니다.
-    /// 줄무늬 · 번쩍임 세기도 여기서 계산하므로, 화면이나 Transform 없이 EditMode에서 돌려 볼 수 있습니다.
+    /// 게이트 이동 한 번의 시간 흐름을 단계와 진행률로 바꾸는 클래스입니다.
+    /// 화면이나 Transform 없이 EditMode에서 돌려 볼 수 있습니다.
+    /// 무대 교체 시점은 다이브가 끝나는 순간입니다.
     /// </summary>
     public class WarpSequence
     {
-        private readonly float _flashFadeRatio;    // 빠져나오기 앞 이 비율 동안 번쩍임이 걷힘
-
         private WarpSettings.Timing _timing;        // 지금 워프의 단계 시간
         private float _elapsed;                     // 시작한 뒤 흐른 시간
         private bool _isSwapReported;               // 이번 워프에서 교체 시점을 이미 알렸는지
@@ -25,31 +24,6 @@ namespace Scripts.Runtime.Expedition
 
         /// <summary> 워프 중인지 여부 </summary>
         public bool IsRunning => Phase != WarpPhaseEnum.Idle;
-
-        /// <summary> 별 줄무늬 세기 (0~1) </summary>
-        public float StreakAmount => Phase switch
-        {
-            WarpPhaseEnum.Rise => 0.25f * PhaseProgress,
-            WarpPhaseEnum.Tunnel => Mathf.Lerp(0.25f, 1f, PhaseProgress),
-            WarpPhaseEnum.FlashIn => 1f,
-            WarpPhaseEnum.Emerge => 1f - PhaseProgress,
-            _ => 0f,
-        };
-
-        /// <summary> 화면 번쩍임 세기 (0~1) </summary>
-        public float FlashAmount => Phase switch
-        {
-            WarpPhaseEnum.FlashIn => PhaseProgress,
-            WarpPhaseEnum.Emerge => 1f - Mathf.Clamp01(PhaseProgress / _flashFadeRatio),
-            _ => 0f,
-        };
-
-        /// <summary> 멈춘 상태로 만듭니다. </summary>
-        /// <param name="flashFadeRatio"> 빠져나오기 단계 중 앞에서부터 이 비율(0~1) 동안 번쩍임이 걷힘 </param>
-        public WarpSequence(float flashFadeRatio)
-        {
-            _flashFadeRatio = Mathf.Max(0.01f, flashFadeRatio);
-        }
 
         /// <summary> 주어진 단계 시간으로 처음부터 시작합니다. 진행 중이면 버리고 다시 시작합니다. </summary>
         public void Start(WarpSettings.Timing timing)
@@ -70,7 +44,7 @@ namespace Scripts.Runtime.Expedition
             _elapsed += deltaTime;
             var events = WarpEventsEnum.None;
 
-            float swapTime = _timing.Rise + _timing.Tunnel + _timing.FlashIn;
+            float swapTime = _timing.EnterGate + _timing.Relay + _timing.Dive;
             if (!_isSwapReported && _elapsed >= swapTime)
             {
                 _isSwapReported = true;
@@ -91,11 +65,11 @@ namespace Scripts.Runtime.Expedition
         private void UpdatePhase()
         {
             float time = _elapsed;
-            if (TryEnter(WarpPhaseEnum.Rise, _timing.Rise, ref time))
+            if (TryEnter(WarpPhaseEnum.EnterGate, _timing.EnterGate, ref time))
                 return;
-            if (TryEnter(WarpPhaseEnum.Tunnel, _timing.Tunnel, ref time))
+            if (TryEnter(WarpPhaseEnum.Relay, _timing.Relay, ref time))
                 return;
-            if (TryEnter(WarpPhaseEnum.FlashIn, _timing.FlashIn, ref time))
+            if (TryEnter(WarpPhaseEnum.Dive, _timing.Dive, ref time))
                 return;
 
             Phase = WarpPhaseEnum.Emerge;

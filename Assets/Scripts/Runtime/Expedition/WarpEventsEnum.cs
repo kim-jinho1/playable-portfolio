@@ -10,7 +10,7 @@ namespace Scripts.Runtime.Expedition
     public enum WarpEventsEnum
     {
         None = 0,
-        SwapReached = 1 << 0,   // 번쩍임이 가장 밝아짐 — 무대를 바꿀 때
+        SwapReached = 1 << 0,   // 다이브 끝 — 작은 행성과 착륙 행성을 바꿔 끼울 때
         Finished = 1 << 1,      // 워프가 끝남
     }
 }

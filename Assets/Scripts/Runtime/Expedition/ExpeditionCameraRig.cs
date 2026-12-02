@@ -4,8 +4,9 @@ using UnityEngine;
 namespace Scripts.Runtime.Expedition
 {
     /// <summary>
-    /// 탐사 상태에 맞는 가상 카메라(우주 보기 · 워프 추적 · 착륙 로버 시점)를 켜는 컴포넌트입니다.
+    /// 탐사 상태에 맞는 가상 카메라(우주 보기 · 다이브 · 착륙 로버 시점)를 켜는 컴포넌트입니다.
     /// 따라가기 · 바라보기 · 블렌드는 Cinemachine이 맡고, 여기서는 어느 카메라를 어떤 전환으로 켤지만 정합니다.
+    /// 다이브 카메라는 따라갈 대상이 없고, 감독이 넘긴 자세 · 시야각에 그대로 놓입니다(게이트로 가는 장면 · 다이브 · 돌아가기).
     /// </summary>
     public class ExpeditionCameraRig : MonoBehaviour
     {
@@ -14,10 +15,8 @@ namespace Scripts.Runtime.Expedition
 
         [SerializeField] private CinemachineBrain brain;                        // 메인 카메라의 브레인
         [SerializeField] private CinemachineCamera spaceCamera;                 // 항성계 전체 보기
-        [SerializeField] private CinemachineCamera chaseCamera;                 // 워프 들어가기 중 탐사선 뒤
         [SerializeField] private CinemachineCamera landedCamera;                // 착륙 행성 위 로버 시점
-        [SerializeField] private Transform chaseLookTarget;                     // 추적 카메라가 바라볼 점
-        [SerializeField, Min(0f)] private float spaceToChaseSeconds = 0.4f;     // 우주 보기 → 추적 블렌드 시간
+        [SerializeField] private CinemachineCamera diveCamera;                  // 감독이 자세를 정하는 카메라 (게이트로 가기 · 다이브 · 돌아가기)
 
         private CinemachineCamera[] _cameras;                                   // 우선순위를 바꿀 가상 카메라 묶음
 
@@ -25,31 +24,45 @@ namespace Scripts.Runtime.Expedition
         {
             Debug.Assert(brain != null, $"[{nameof(ExpeditionCameraRig)}] brain 연결 안 됨: {gameObject.name}", this);
             Debug.Assert(spaceCamera != null, $"[{nameof(ExpeditionCameraRig)}] spaceCamera 연결 안 됨: {gameObject.name}", this);
-            Debug.Assert(chaseCamera != null, $"[{nameof(ExpeditionCameraRig)}] chaseCamera 연결 안 됨: {gameObject.name}", this);
             Debug.Assert(landedCamera != null, $"[{nameof(ExpeditionCameraRig)}] landedCamera 연결 안 됨: {gameObject.name}", this);
-            Debug.Assert(chaseLookTarget != null, $"[{nameof(ExpeditionCameraRig)}] chaseLookTarget 연결 안 됨: {gameObject.name}", this);
+            Debug.Assert(diveCamera != null, $"[{nameof(ExpeditionCameraRig)}] diveCamera 연결 안 됨: {gameObject.name}", this);
 
-            _cameras = new[] { spaceCamera, chaseCamera, landedCamera };
+            _cameras = new[] { spaceCamera, landedCamera, diveCamera };
             ShowSpace();
         }
 
-        /// <summary> 항성계 전체 보기로 곧바로 바꿉니다. </summary>
-        public void ShowSpace()
+        /// <summary> 우주 보기 카메라의 자세 </summary>
+        public Pose SpacePose => new(spaceCamera.transform.position, spaceCamera.transform.rotation);
+
+        /// <summary> 우주 보기 카메라의 시야각 </summary>
+        public float SpaceFieldOfView => spaceCamera.Lens.FieldOfView;
+
+        /// <summary> 항성계 전체 보기로 바꿉니다. 0초면 곧바로 바꿉니다. </summary>
+        public void ShowSpace(float blendSeconds = 0f)
         {
-            Activate(spaceCamera, 0f);
+            Activate(spaceCamera, blendSeconds);
         }
 
-        /// <summary> 탐사선 뒤에서 주어진 점을 바라보는 추적 카메라로 부드럽게 바꿉니다. </summary>
-        public void ShowChase(Vector3 lookPoint)
+        /// <summary> 착륙 로버 시점으로 바꿉니다. 0초면 곧바로 바꿉니다. </summary>
+        public void ShowLanded(float blendSeconds = 0f)
         {
-            chaseLookTarget.position = lookPoint;
-            Activate(chaseCamera, spaceToChaseSeconds);
+            // 로버가 착륙 행성으로 막 옮겨 와서, 지난 착륙 때 자세에서 감쇠하며 끌려오지 않게 지난 상태를 버린다.
+            landedCamera.PreviousStateIsValid = false;
+            Activate(landedCamera, blendSeconds);
         }
 
-        /// <summary> 착륙 로버 시점으로 곧바로 바꿉니다. </summary>
-        public void ShowLanded()
+        /// <summary> 다이브 카메라를 주어진 자세 · 시야각에 놓고 켭니다. 0초면 곧바로 바꿉니다. </summary>
+        public void ShowDive(Vector3 position, Quaternion rotation, float fieldOfView, float blendSeconds = 0f)
         {
-            Activate(landedCamera, 0f);
+            MoveDive(position, rotation, fieldOfView);
+            Activate(diveCamera, blendSeconds);
+        }
+
+        /// <summary> 켜져 있는 다이브 카메라를 옮깁니다. </summary>
+        public void MoveDive(Vector3 position, Quaternion rotation, float fieldOfView)
+        {
+            diveCamera.transform.SetPositionAndRotation(position, rotation);
+            diveCamera.Lens.FieldOfView = fieldOfView;
         }
 
         private void Activate(CinemachineCamera live, float blendSeconds)
