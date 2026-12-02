@@ -1,0 +1,160 @@
+<title>워프 게이트 설계 고르기</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column of decisions; each decision = question, preview images, two-line option cards, recommendation */
+:root{
+  --bg:#f3f4f8; --surface:#ffffff; --fg:#161a2b; --muted:#5b6178; --line:#d9dcea;
+  --accent:#4a4fd8; --accent-soft:#e6e7fb; --pick:#0f7a5a; --pick-soft:#dff3ea;
+  --font-body:"IBM Plex Sans KR",system-ui,"Malgun Gothic",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0b0d18; --surface:#141729; --fg:#e7e9f5; --muted:#9aa0bd; --line:#262a44;
+  --accent:#9ea2ff; --accent-soft:#23264a; --pick:#5fd3a8; --pick-soft:#12302a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0b0d18; --surface:#141729; --fg:#e7e9f5; --muted:#9aa0bd; --line:#262a44;
+  --accent:#9ea2ff; --accent-soft:#23264a; --pick:#5fd3a8; --pick-soft:#12302a; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+.wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:48px}
+h1,h2,h3{text-wrap:balance;margin:0;line-height:1.3}
+h1{font-size:1.9rem;font-weight:700}
+h2{font-size:1.35rem;font-weight:700}
+h3{font-size:1rem;font-weight:700}
+p{margin:0;max-width:68ch}
+.lede{font-size:1.1rem;color:var(--muted)}
+.eyebrow{font-family:var(--font-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+header{display:flex;flex-direction:column;gap:12px}
+section{display:flex;flex-direction:column;gap:18px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.95rem}
+.flow .step{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px;display:flex;flex-direction:column}
+.flow .step small{font-family:var(--font-mono);font-size:.72rem;color:var(--muted)}
+.flow .arrow{color:var(--muted)}
+figure{margin:0;display:flex;flex-direction:column;gap:6px}
+figure img{width:100%;border-radius:6px;border:1px solid var(--line);display:block}
+figcaption{font-size:.85rem;color:var(--muted)}
+.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.opt{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.opt.rec{border-color:var(--pick);box-shadow:0 0 0 1px var(--pick) inset}
+.tag{align-self:flex-start;font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--pick-soft);color:var(--pick)}
+.opt dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:.93rem}
+.opt dt{color:var(--muted)}
+.opt dd{margin:0}
+.why{background:var(--accent-soft);border-radius:8px;padding:12px 14px;font-size:.95rem}
+.why b{color:var(--accent)}
+.changes{width:100%;border-collapse:collapse;font-size:.93rem}
+.changes th,.changes td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.changes th{color:var(--muted);font-weight:500}
+.tablebox{overflow-x:auto}
+ol.ask{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px}
+footer{font-size:.85rem;color:var(--muted);font-family:var(--font-mono);display:flex;flex-direction:column;gap:2px}
+.pair{display:grid;grid-template-columns:3fr 1fr;gap:12px;align-items:start}
+@media (max-width:640px){.pair{grid-template-columns:1fr}}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.strip figure img{aspect-ratio:16/9;object-fit:cover}
+.strip figcaption{font-family:var(--font-mono);font-size:.74rem}
+.nums{font-family:var(--font-mono);font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+</style>
+
+<div class="wrap">
+<header>
+  <span class="eyebrow">작업 06 · 2차 보완 · 설계 게이트</span>
+  <h1>로버는 땅에 붙은 채 게이트를 지나 이동한다</h1>
+  <p class="lede">1차는 로버가 1.5 떠올라 날아가며 워프했다. 바퀴 달린 로버에 맞게, 서 있는 행성 표면을 굴러 워프 게이트로 들어가고 착륙 행성의 게이트에서 굴러 나오게 바꾼다. 남은 결정은 게이트를 <b>늘 세워 둘지</b>, <b>워프할 때만 열지</b>다.</p>
+</header>
+
+
+<section id="place">
+  <h2>2차 피드백: 상설 게이트의 배치 고치기</h2>
+  <p>"상설 게이트는 좋은데 위치가 어색하다" (우주 보기 작은 행성 · 착륙 행성 · 모항 모두). 표면에 서 있는 건 유지하고 크기 · 방향 · 거리만 바꾼 안이다.</p>
+  <h3>우주 보기 (작은 행성 · 모항)</h3>
+  <div class="options">
+    <div class="opt rec"><span class="tag">추천</span><h3>S2 우주 보기에서만 0.5배</h3><dl><dt>배치</dt><dd>로버 · 게이트 모두 0.5배(게이트 높이 1.3), 로버 옆 35°. 모항은 돔 옆</dd><dt>장점</dt><dd>행성에 비해 커 보이던 문제가 사라짐. 번쩍임 뒤에 원래 크기로 바뀜</dd><dt>약점</dt><dd>우주 보기에서 로버가 지금보다 작게 보임</dd></dl></div>
+    <div class="opt"><h3>S1 크기 그대로, 옆면 55°</h3><dl><dt>배치</dt><dd>게이트 2.6을 행성 옆면에 세움</dd><dt>약점</dt><dd>작은 행성에서 옆으로 튀어나와 보임</dd></dl></div>
+    <div class="opt"><h3>S3 꼭대기에 게이트</h3><dl><dt>배치</dt><dd>게이트가 꼭대기, 로버는 뒤 40°에서 대기</dd><dt>약점</dt><dd>게이트가 탑처럼 솟아 행성보다 눈에 띔</dd></dl></div>
+  </div>
+<div class="strip"><figure><img src="preview/gate/place/S2_HomePort.png" alt="S2 모항" loading="lazy"><figcaption>S2 모항</figcaption></figure><figure><img src="preview/gate/place/S2_LiegeAndRise.png" alt="S2 Liege & Rise (반지름 1.8)" loading="lazy"><figcaption>S2 Liege & Rise (반지름 1.8)</figcaption></figure><figure><img src="preview/gate/place/S2_AdventurerRPG.png" alt="S2 모험가 RPG" loading="lazy"><figcaption>S2 모험가 RPG</figcaption></figure><figure><img src="preview/gate/place/S1_HomePort.png" alt="S1 모항" loading="lazy"><figcaption>S1 모항</figcaption></figure><figure><img src="preview/gate/place/S1_LiegeAndRise.png" alt="S1 Liege & Rise" loading="lazy"><figcaption>S1 Liege & Rise</figcaption></figure><figure><img src="preview/gate/place/S1_AdventurerRPG.png" alt="S1 모험가 RPG" loading="lazy"><figcaption>S1 모험가 RPG</figcaption></figure><figure><img src="preview/gate/place/S3_HomePort.png" alt="S3 모항" loading="lazy"><figcaption>S3 모항</figcaption></figure><figure><img src="preview/gate/place/S3_LiegeAndRise.png" alt="S3 Liege & Rise" loading="lazy"><figcaption>S3 Liege & Rise</figcaption></figure><figure><img src="preview/gate/place/S3_AdventurerRPG.png" alt="S3 모험가 RPG" loading="lazy"><figcaption>S3 모험가 RPG</figcaption></figure></div>
+  <figure><img src="preview/gate/place/S2_space.png" alt="S2 우주 보기 전체"><figcaption>S2 우주 보기 전체 (04 카메라)</figcaption></figure>
+  <h3>착륙 행성 (반지름 12)</h3>
+  <div class="options">
+    <div class="opt rec"><span class="tag">추천</span><h3>L1 옆 6</h3><dl><dt>배치</dt><dd>착륙 지점 오른쪽 원호 6, 로버 쪽을 향함. 로버는 나와서 90° 돌아 착륙 지점에 섬</dd><dt>장점</dt><dd>착륙 카메라에 게이트가 늘 오른쪽에 보임 = 돌아가는 곳</dd></dl></div>
+    <div class="opt"><h3>L2 뒤 10</h3><dl><dt>배치</dt><dd>착륙 지점 뒤 원호 10, 곧게 굴러옴</dd><dt>약점</dt><dd>착륙 카메라에 안 보임</dd></dl></div>
+    <div class="opt"><h3>L3 앞 12</h3><dl><dt>배치</dt><dd>지평선 앞쪽 목표물처럼</dd><dt>약점</dt><dd>나오면 카메라 쪽으로 왔다가 돌아서야 함</dd></dl></div>
+  </div>
+<div class="strip"><figure><img src="preview/gate/place/L1_LiegeAndRise_landed.png" alt="L1 Liege & Rise 착륙 시점" loading="lazy"><figcaption>L1 Liege & Rise 착륙 시점</figcaption></figure><figure><img src="preview/gate/place/L1_HomePort_landed.png" alt="L1 모항 착륙 시점" loading="lazy"><figcaption>L1 모항 착륙 시점</figcaption></figure><figure><img src="preview/gate/place/L2_LiegeAndRise_landed.png" alt="L2 Liege & Rise" loading="lazy"><figcaption>L2 Liege & Rise</figcaption></figure><figure><img src="preview/gate/place/L2_HomePort_landed.png" alt="L2 모항" loading="lazy"><figcaption>L2 모항</figcaption></figure><figure><img src="preview/gate/place/L3_LiegeAndRise_landed.png" alt="L3 Liege & Rise" loading="lazy"><figcaption>L3 Liege & Rise</figcaption></figure><figure><img src="preview/gate/place/L3_HomePort_landed.png" alt="L3 모항" loading="lazy"><figcaption>L3 모항</figcaption></figure></div>
+  <p class="nums">미리보기는 정지 배치만. 들어가기 · 나오기 시간은 그대로(≈ 2.0초 · 1.5초), L1은 나와서 도는 0.3초를 굴러 나오기 0.7초 안에 넣음</p>
+</section>
+
+<section>
+  <h2>공통 흐름 (세 안 같음)</h2>
+  <div class="flow">
+    <span class="step">클릭<small>우주 보기</small></span><span class="arrow">→</span>
+    <span class="step">로버 뒤로 붙기 + 굴러가기<small>0.9초 · 게이트 빛 켜짐</small></span><span class="arrow">→</span>
+    <span class="step">통과 · 줄무늬 · 번쩍<small>0.4초 · 여기서 착륙 행성으로 교체</small></span><span class="arrow">→</span>
+    <span class="step">착륙 행성 게이트에서 굴러 나옴<small>0.7초 · OnArrived 1번</small></span>
+  </div>
+  <div class="flow">
+    <span class="step">우주로 돌아가기<small>버튼 그대로</small></span><span class="arrow">→</span>
+    <span class="step">돌아서서 게이트로<small>0.7초</small></span><span class="arrow">→</span>
+    <span class="step">번쩍<small>0.3초 · 우주 보기로 교체</small></span><span class="arrow">→</span>
+    <span class="step">다녀온 천체 위에 섬<small>0.5초</small></span>
+  </div>
+  <p class="nums">들어가기 ≈ 2.0초 · 돌아가기 ≈ 1.5초 (1차와 같음) · 게이트 Kenney gate_complex × 2.6 = 폭 2.6 · 높이 2.6, 로버 폭 1.24 · 길이 1.4 · 줄무늬 0.4초만, 시야각 50 → 62</p>
+</section>
+
+<section>
+  <h2>A 상설 게이트 <span class="tag">추천</span></h2>
+  <p>모든 천체와 착륙 행성 표면에 게이트가 늘 서 있다. 우주 보기에서도 행성마다 작은 아치가 보인다.</p>
+  <div class="strip"><figure><img src="preview/gate/A_1_ready.png" alt="0.0s 로버 뒤로 붙음 · 앞에 게이트" loading="lazy"><figcaption>0.0s 로버 뒤로 붙음 · 앞에 게이트</figcaption></figure><figure><img src="preview/gate/A_2_drive.png" alt="0.6s 굴러감 · 게이트 빛 켜짐" loading="lazy"><figcaption>0.6s 굴러감 · 게이트 빛 켜짐</figcaption></figure><figure><img src="preview/gate/A_3_enter.png" alt="1.1s 게이트 통과 · 번쩍" loading="lazy"><figcaption>1.1s 게이트 통과 · 번쩍</figcaption></figure><figure><img src="preview/gate/A_4_exit.png" alt="1.3s 착륙 행성 게이트에서 나옴" loading="lazy"><figcaption>1.3s 착륙 행성 게이트에서 나옴</figcaption></figure><figure><img src="preview/gate/A_5_rollout.png" alt="1.6s 굴러 나옴" loading="lazy"><figcaption>1.6s 굴러 나옴</figcaption></figure><figure><img src="preview/gate/A_6_landed.png" alt="2.0s 착륙 지점 · 착륙 카메라" loading="lazy"><figcaption>2.0s 착륙 지점 · 착륙 카메라</figcaption></figure></div>
+  <div class="pair">
+    <figure><img src="preview/gate/A_context_space.png" alt="우주 보기 전체, 행성마다 작은 게이트"><figcaption>우주 보기 전체 — 행성마다 흰 6각 아치(04 카메라 그대로)</figcaption></figure>
+    <figure><img src="preview/gate/A_6_landed_portrait.png" alt="세로 화면 착륙"><figcaption>세로 9:16 착륙</figcaption></figure>
+  </div>
+  <figure><img src="preview/gate/A_context_closeup.png" alt="모항 근처 확대"><figcaption>모항 확대 — 기지 돔 위 로버, 앞 원호에 게이트</figcaption></figure>
+</section>
+
+<section>
+  <h2>B 불러내는 포털</h2>
+  <p>우주 보기엔 게이트가 없다. 고르면 로버 앞에 게이트가 커지며 열리고, 착륙 행성에서도 열렸다가 닫힌다. 게이트 하나를 옮겨 다시 쓴다.</p>
+  <div class="strip"><figure><img src="preview/gate/B_1_ready.png" alt="0.0s 로버 뒤 · 게이트 없음" loading="lazy"><figcaption>0.0s 로버 뒤 · 게이트 없음</figcaption></figure><figure><img src="preview/gate/B_2_open.png" alt="0.3s 게이트가 커지며 열림" loading="lazy"><figcaption>0.3s 게이트가 커지며 열림</figcaption></figure><figure><img src="preview/gate/B_3_drive.png" alt="0.8s 굴러감" loading="lazy"><figcaption>0.8s 굴러감</figcaption></figure><figure><img src="preview/gate/B_4_enter.png" alt="1.3s 통과 · 번쩍" loading="lazy"><figcaption>1.3s 통과 · 번쩍</figcaption></figure><figure><img src="preview/gate/B_5_exit.png" alt="1.5s 착륙 행성에 열린 게이트" loading="lazy"><figcaption>1.5s 착륙 행성에 열린 게이트</figcaption></figure><figure><img src="preview/gate/B_6_close.png" alt="1.9s 게이트가 줄며 닫힘" loading="lazy"><figcaption>1.9s 게이트가 줄며 닫힘</figcaption></figure><figure><img src="preview/gate/B_7_landed.png" alt="2.2s 착륙 지점" loading="lazy"><figcaption>2.2s 착륙 지점</figcaption></figure></div>
+  <figure><img src="preview/gate/B_context_space.png" alt="우주 보기, 게이트 없음"><figcaption>우주 보기 — 지금과 같음(게이트 없음)</figcaption></figure>
+</section>
+
+<section>
+  <h2>세 안 비교</h2>
+  <div class="options">
+    <div class="opt rec"><span class="tag">추천</span><h3>A 상설 게이트</h3>
+      <dl><dt>보이는 것</dt><dd>게이트를 "타고" 이동. 우주 보기에 갈 수 있는 곳 표시</dd>
+      <dt>07 · 08</dt><dd>착륙 행성 게이트 = 박물관 입구 · 돌아가는 곳</dd>
+      <dt>비용</dt><dd>게이트 12개 배치(천체 6 + 착륙 행성 6). 04 "한 화면" 테스트를 게이트 포함해 다시 통과</dd>
+      <dt>약점</dt><dd>반지름 1.8 행성에선 게이트가 행성 지름에 가까움</dd></dl></div>
+    <div class="opt"><h3>B 불러내는 포털</h3>
+      <dl><dt>보이는 것</dt><dd>문을 "여는" 느낌. 우주 보기 깔끔</dd>
+      <dt>07 · 08</dt><dd>착륙 행성에 고정된 입구 없음</dd>
+      <dt>비용</dt><dd>게이트 1개. 04 천체 · 씬 안 건드림</dd>
+      <dt>약점</dt><dd>열고 닫기 0.3초씩이 더해짐(들어가기 ≈ 2.2초)</dd></dl></div>
+    <div class="opt"><h3>C 섞기</h3>
+      <dl><dt>보이는 것</dt><dd>우주 보기 = B, 착륙 행성 = A</dd>
+      <dt>07 · 08</dt><dd>착륙 행성 입구 있음</dd>
+      <dt>비용</dt><dd>게이트 7개(포털 1 + 착륙 행성 6)</dd>
+      <dt>약점</dt><dd>출발은 열리고 도착은 서 있는 게이트라 규칙이 둘</dd></dl></div>
+  </div>
+  <p class="why"><b>추천 A</b> — "게이트를 타서 이동"에 가장 가깝고, 착륙 행성의 게이트가 07 · 08에서 박물관 입구로 바로 쓰인다. 작은 행성에서 게이트가 커 보이지만 로버도 이미 같은 비율이라, 우주 보기 전체에서는 작은 아치로 읽힌다.</p>
+</section>
+
+<section>
+  <h2>바뀌는 코드</h2>
+  <div class="tablebox"><table class="changes">
+    <tr><th>파일</th><th>무엇이</th></tr>
+    <tr><td>WarpGate.cs · WarpGate.prefab · WarpGateGlow.mat</td><td>신규 — 게이트 하나(빛 세기, B · C는 열림 크기)</td></tr>
+    <tr><td>ExpeditionDirector.cs</td><td>떠오름 · 비행 · 솟아오름 → 표면을 따라 굴러가기(SurfacePose). 상태 · 입력 차단 · OnArrived 한 곳은 그대로</td></tr>
+    <tr><td>WarpSettings.cs · WarpPhaseEnum.cs · WarpSequence.cs</td><td>Rise → Approach 이름 변경(직렬화 이름 유지), 높이 값 삭제, 줄무늬 곡선 짧게</td></tr>
+    <tr><td>LandingPlanet.cs · LandingSite.cs</td><td>게이트 칸 추가</td></tr>
+    <tr><td>테스트 2개 · 씬 · 착륙 행성 프리팹 6개</td><td>게이트 연결 검사, 굴러가는 동안 표면 위 검사</td></tr>
+  </table></div>
+</section>
+
+<footer><span>Docs/features/warp-landing/design.md "2차" · preview/gate/</span><span>미리보기: 에디터 렌더(플레이 모드 아님), 번쩍임은 흰색 덮기로 흉내</span></footer>
+</div>

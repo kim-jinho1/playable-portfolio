@@ -148,3 +148,133 @@ LandingSite (0,0,1000) ← LandingSite (천체 ↔ 착륙 행성 표)
 
 ## 승인
 - [x] 승인 (날짜: 2026-12-01)  워프 A(비행 대신) · 착륙 행성 A 반지름 12 · 카메라 B(Cinemachine, 추천 A에서 변경). 담당 변경: 없음 (전부 [AI]). 구현은 사용자가 05를 커밋한 뒤 시작
+
+---
+
+# 2차 — 워프 게이트 설계 (2026-12-02)
+보는 페이지: https://claude.ai/artifact/LqLNaowmt1xyexYReikfn1 (원본 `decision_gate.html`) — 미리보기 `preview/gate/`
+
+## 문제 · 제약
+- 문제: 1차는 로버가 1.5 떠올라 날아가며 워프한다(`MoveProbeEntering` Rise · Tunnel, `MoveProbeExiting` 20 솟음). 바퀴 달린 로버가 나는 모습이 어색하다는 의견.
+- 제약: 1차 결정(착륙 행성 반지름 12 바꿔 넣기, Cinemachine, `WarpSequence` 시간 흐름, 입력 차단)은 그대로 쓴다. 04 테스트(한 화면 · 겹침 없음)를 깨지 않는다. 작은 행성 반지름이 1.8~4라 로버(1.4)와 게이트(2.6)가 행성에 비해 크다.
+- 영향 범위: `ExpeditionDirector`의 탐사선 움직임 부분, `WarpSettings` · `WarpSequence` 단계, 게이트 모델 · 프리팹, 씬 · 착륙 행성 프리팹.
+
+## 결정 4 — 게이트를 어디에 두나 (미리보기 `preview/gate/`)
+| 안 | 요약 | 장점 | 단점 |
+|---|---|---|---|
+| **A 상설 게이트** (추천) | 모든 천체(6) 표면과 착륙 행성(6) 표면에 게이트가 늘 서 있다. 우주 보기에서도 행성마다 작은 아치가 보임. 출발: 로버가 앞의 게이트로 굴러 들어감 → 착륙 행성의 같은 게이트에서 굴러 나옴. 돌아가기: 로버가 돌아서 착륙 행성 게이트로 들어감 | "게이트를 타고 이동"이 그대로 보임. 우주 보기에서 행성마다 "갈 수 있는 곳" 표시 겸 모항 쪽 볼거리. 착륙 행성 게이트가 박물관 입구 · 출구 역할(07 · 08에서 "게이트로 가면 돌아감"으로 쓸 수 있음) | 천체 6개에 자식 하나씩 추가(04 프리팹 · 씬). 작은 행성(반지름 1.8)에선 게이트가 행성 지름에 가까울 만큼 커 보임. 04 "한 화면" 테스트가 게이트까지 포함해 다시 통과해야 함 |
+| B 불러내는 포털 | 우주 보기엔 게이트가 없다. 고르면 로버 앞에 게이트가 커지며 열림(0.3초) → 굴러 들어감 → 착륙 행성에 게이트가 열려 로버가 나오고 닫힘. 게이트 1개를 옮겨 다시 씀 | 04 천체 · 씬을 안 건드림. 작은 행성 크기 문제가 우주 보기에 안 드러남. 게이트 하나만 관리 | 게이트가 "있는 곳"이 아니라 그때 생기는 문이라 1차 의견의 "게이트를 탄다"보다 "문을 연다"에 가까움. 열리고 닫히는 연출 0.3초씩이 시간에 더해짐 |
+| C 섞기 | 우주 보기는 B(불러내는 포털), 착륙 행성은 A(상설 게이트 = 박물관 입구) | 우주 보기 깔끔 + 착륙 행성 입구 · 출구가 있음 | 출발할 땐 열리고, 도착하면 서 있는 게이트라 규칙이 둘 |
+
+
+### 결정 4-1 — 상설 게이트 배치 (사용자: "상설 게이트가 좋긴 한데 위치가 좀 그렇다" — 우주 보기 작은 행성 · 착륙 행성 · 모항 모두. 표면 게이트는 유지, 배치만 고침) — 미리보기 `preview/gate/place/`
+| 안 | 우주 보기 (작은 행성 · 모항) | 장단점 |
+|---|---|---|
+| **S2 0.5배** (추천) | 우주 보기에서만 로버 · 게이트 0.5배(게이트 높이 1.3), 로버 옆 원호 35°. 모항은 돔 옆 45°에서 시작 | 행성 대비 크기 문제 해소. 번쩍임 뒤에 원래 크기로. 우주 보기 로버가 작아짐 |
+| S1 옆면 | 크기 그대로, 게이트를 옆면 55° | 작은 행성에서 옆으로 튀어나와 보임 |
+| S3 꼭대기 | 게이트가 꼭대기, 로버는 뒤 40° | 게이트가 탑처럼 솟음 |
+
+| 안 | 착륙 행성 (반지름 12) | 장단점 |
+|---|---|---|
+| **L1 옆 6** (추천) | 착륙 지점 오른쪽 원호 6, 로버 쪽을 향함. 나와서 90° 돌아 착륙 지점 | 착륙 카메라에 게이트가 늘 보임 = 돌아가는 곳 |
+| L2 뒤 10 | 뒤 원호 10, 곧게 굴러옴 | 착륙 카메라에 안 보임 |
+| L3 앞 12 | 지평선 앞 목표물 | 나오면 카메라 쪽으로 왔다가 돌아서야 함 |
+
+S2는 `ProbeMover`가 우주 보기 · 착륙에서 크기를 바꿔야 함(우주 보기 0.5, 착륙 1) → `ProbeMover` 수정 추가. 04 "한 화면" 테스트는 게이트 높이 1.3이라 여유.
+
+공통 흐름(세 안 같음):
+- 들어가기 ≈ 2.0초: 우주 → 추적 카메라 블렌드(0.4)와 함께 로버가 표면 원호를 따라 게이트까지 굴러감(0.9, 게이트 안 빛 켜짐) → 게이트 면을 지나는 순간 줄무늬 · 번쩍(0.4, 꼭대기에서 착륙 행성으로 교체) → 착륙 행성 게이트에서 굴러 나와 착륙 지점에 섬(0.7, 착륙 카메라).
+- 돌아가기 ≈ 1.5초: 로버가 제자리에서 돌아섬 + 게이트로 굴러감(0.7) → 번쩍(0.3, 우주 보기로 교체) → 우주 보기, 로버는 다녀온 천체 도착 지점(0.5).
+- 로버 움직임은 모두 `SurfacePose.MoveForward` / `Turn`(구 표면 위)으로 계산 → 떠오름 없음(R12). 작은 행성은 공전하므로 천체 중심 기준으로 매 프레임 다시 계산.
+- 줄무늬는 1차보다 짧게(게이트를 지나는 0.4초만), 시야각 넓힘은 약하게(50 → 62).
+
+**추천: A** — 이유: 사용자가 그린 그림("게이트를 타서 이동")에 가장 가깝고, 착륙 행성의 게이트가 07 · 08에서 박물관 입구 · 돌아가는 곳으로 바로 쓰인다. 작은 행성에서 게이트가 커 보이는 건 로버도 이미 같은 비율이라 우주 보기 전체(`A_context_space.png`)에서는 작은 아치로 읽힌다.
+
+## 구조 (A 기준, B · C 차이는 괄호)
+- `WarpGate` (신규 MonoBehaviour): 게이트 하나. 지나가는 면의 표면 자세(입구 앞 · 출구 앞), `SetGlow(0~1)`, (B · C) `SetOpen(0~1)` 크기. 외형 = `gate_complex` + 안쪽 빛 면 2장.
+- `WarpGate.prefab` (신규) + 빛 재질 `WarpGateGlow.mat` (신규, URP Unlit 투명).
+- 천체 쪽 게이트 위치: (A) 각 천체 아래 `WarpGate` 자식, 도착 지점 앞 원호 거리 = min(2.6, 반지름 × 0.9). `CelestialBody`(04 코드)는 바꾸지 않고, `LandingSite.Entry`에 `SpaceGate` 칸을 추가해 연결. (B · C) 씬에 게이트 1개, 그때그때 옮김.
+- `LandingPlanet`: `[SerializeField] WarpGate gate` 추가(A · C), 착륙 지점 뒤 4.5에 둠 → 착륙 카메라에 가리지 않음(`A_6_landed.png`).
+- `WarpSettings.Timing`: `Rise` → `Approach`(굴러가기)로 이름 변경, `[field: FormerlySerializedAs("<Rise>k__BackingField")]` (C-005). `LiftHeight` · `TunnelClimb` · `EmergeHeight` · `EmergeBack` · `ExitClimb` 삭제 → `ExitTurnSeconds`, `TunnelFieldOfView` 등으로 교체.
+- `WarpPhaseEnum.Rise` → `Approach`. `WarpSequence` 줄무늬 세기 곡선만 조정(Tunnel 짧게).
+- `ExpeditionDirector`: `MoveProbeEntering` / `MoveProbeExiting`을 표면 굴러가기로 다시 씀, 게이트 빛 켜고 끄기. 상태 · 입력 차단 · 교체 시점 · `LandOn` 한 곳 알림은 그대로.
+- `WarpEffects`: 시야각 최댓값만 인스펙터 값 변경(코드 그대로).
+
+## 검증
+- `WarpSequenceTests`: 이름 바뀐 단계로 그대로 통과.
+- `ExpeditionSceneTests` 추가: (A) 천체 6개 · 착륙 행성 6개마다 게이트가 1개씩 연결, 게이트에 콜라이더 없음(피커가 고르지 않음).
+- R12(표면 위): 굴러가는 길은 `SurfacePose.MoveForward`만 쓰므로 `SurfacePoseTests`(이동 후 반지름 유지)가 받친다. 별도 클래스 없이, 플레이 모드에서 매 프레임 표면 반지름과의 차이를 잰다(구현 중 변경 — 새 파일을 늘리지 않음).
+- 04 `StarSystemSceneTests` 그대로 통과(A는 게이트 포함한 외형으로).
+- 플레이 모드로 6개 천체 × 가로 · 세로 다녀오기 + 실제 연출 프레임 띠.
+
+## 가정 목록 (2차)
+| # | 항목 | 가정한 값 | 근거 | 되돌리기 비용 |
+|---|---|---|---|---|
+| 14 | 게이트 모델 | Kenney `gate_complex`, 2.6배 | 프로젝트에 이미 있는 에셋, 로버(폭 1.24)가 지나감 | 낮음 (프리팹 외형 교체) |
+| 15 | 돌아가기 버튼 | 그대로 둠. 누르면 로버가 스스로 게이트로 감 | 07에서 "게이트로 몰고 가면 돌아감"을 더할 수 있음 | 낮음 |
+| 16 | 시간 | 들어가기 2.0초, 돌아가기 1.5초 (1차와 같음) | 작업 지시 "2초 안팎" | 낮음 (인스펙터 값) |
+| 17 | 작은 행성 게이트 거리 | S2: 도착 지점에서 35° (우주 보기 카메라 기준 왼쪽). 도착 지점은 게이트를 바라보게 회전, 모항 도착 지점은 돔 옆 45°로 옮김(씬 오버라이드) | 승인한 미리보기 배치 | 낮음 |
+| 18 | 착륙 행성 게이트 쪽 | L1 오른쪽이 기본, 오른쪽 표면이 반지름 12와 0.3 넘게 차이 나면 왼쪽 (모험가 RPG · 언리얼 로그라이크 · AI 정거장 = 왼쪽). 게이트는 반지름 12 구 위에 세움 | 언리얼 로그라이크 오른쪽이 용암 골짜기(10.7)라 게이트가 1.3 뜸 | 낮음 |
+| 19 | 우주로 돌아온 뒤 | 로버는 도착 지점에 바로 서고, 그 천체 게이트 빛이 0.6초 동안 걷힘 (작은 크기라 굴러 나오는 모습은 생략) | 우주 보기에서 로버가 작음 | 낮음 |
+
+## 구현 단계 (2차)
+- [x] [AI] 7. `WarpGate` · 프리팹 · 빛 재질, 천체 · 착륙 행성에 배치 (배치 규칙을 미리보기로 승인받아 12개를 한 번에 — A-002는 배치 미리보기로 대신)
+- [x] [AI] 8. `WarpSettings` · `WarpPhaseEnum` 이름 변경, `ExpeditionDirector` 표면 굴러가기
+- [ ] [AI] 9. 테스트 추가 · 갱신, 컴파일 · 테스트, 플레이 모드 6개 천체 × 가로 · 세로, 프레임 띠
+- [ ] [AI] 10. 리뷰(zoe-pipeline:reviewer, 2차 diff) → review.md 2차
+
+## 수정 파일 (2차)
+| 구분 | 경로 |
+|---|---|
+| 신규 | Assets/Scripts/Runtime/Expedition/WarpGate.cs |
+| 신규 | Assets/Prefabs/Expedition/WarpGate.prefab, Assets/Materials/WarpGateGlow.mat |
+| 수정 | Assets/Scripts/Runtime/Expedition/ExpeditionDirector.cs, WarpSettings.cs, WarpPhaseEnum.cs, WarpSequence.cs |
+| 수정 | Assets/Scripts/Runtime/Landing/LandingPlanet.cs, LandingSite.cs |
+| 수정 | Assets/Scripts/Runtime/Probes/ProbeMover.cs (우주 보기 0.5배 크기) |
+| 수정 | Assets/Tests/EditMode/WarpSequenceTests.cs, ExpeditionSceneTests.cs |
+| 에셋 | Assets/Prefabs/Landing/LandingPlanet_*.prefab (6개), Assets/Scenes/Main.unity |
+| 문서 | Docs/features/warp-landing/ (spec, design, review, preview/gate/) |
+
+## 승인 (2차)
+- [x] 승인 (날짜: 2026-12-02)  A 상설 게이트 · 우주 보기 S2(0.5배) · 착륙 행성 L1(옆 6). 담당 변경: 없음 (전부 [AI])
+
+---
+
+# 3차 — 다이브로 이어 붙이기 설계 (2026-12-02)
+선택: "다이브로 이어 붙이기"(사용자, 추천안). 다른 안 "실제 행성에 그대로 내림"(축척 하나, 착륙 중 공전 정지 · 로버 아주 작게)은 고르지 않음.
+
+## 이어 붙이는 방법
+- 착륙 행성의 Visual은 작은 천체 Visual과 같은 모델 · 같은 자식 배치를 k배(= 착륙 Visual 크기 / 천체 Visual 크기) 키운 것. 바꿔 끼우는 순간 착륙 행성 루트 회전을 "착륙 Visual 월드 회전 = 천체 Visual 월드 회전"이 되게 돌림 → 두 행성은 크기 · 위치만 다름(빛 방향도 같음).
+- 다이브 카메라(새 가상 카메라 `CM_Dive`, 따라가기 없음)를 감독이 매 프레임 직접 놓음. 다이브 끝 자세 = (착륙 행성에서 로버가 게이트를 나올 때 착륙 카메라 자세)를 작은 행성 쪽으로 1/k 축소 · 이동한 자세. 끝 순간 같은 자세를 착륙 행성 쪽으로 옮기면 화면이 같음 → 그 뒤 착륙 카메라로 0.6초 블렌드.
+- 돌아가기는 반대로: 천체 Visual 회전을 착륙 Visual 회전에 맞추고, 지금 카메라 · 로버 자세를 작은 행성 쪽으로 옮긴 뒤 다이브 카메라가 우주 보기 자세로 빠짐. 로버는 빠지는 동안 옮긴 자리(1/k 크기)에 있다가 끝(멀리서 몇 픽셀)에 도착 지점으로 감.
+- 빛줄기: 작은 구 + TrailRenderer(게이트 빛 재질), A 게이트 → B 게이트 호를 따라 이동.
+- 빛 면: 게이트 모델 구멍 안쪽을 48방향 레이로 재서 만든 메시(`WarpGateGlow.asset`).
+- 받침: 받침 네 모서리 · 가운데의 표면 높이 중 가장 낮은 곳에 게이트 바닥을 둠.
+
+## 수정 파일 (3차 추가)
+| 구분 | 경로 |
+|---|---|
+| 신규 | Assets/Prefabs/Expedition/WarpGateGlow.asset (빛 면 메시) |
+| 수정 | ExpeditionDirector.cs, ExpeditionCameraRig.cs, WarpSettings.cs, WarpPhaseEnum.cs, WarpSequence.cs, ProbeMover.cs, 테스트 2개, Main.unity, WarpGate.prefab, 착륙 행성 프리팹 6개 |
+
+## 승인 (3차)
+- [x] 승인 (날짜: 2026-12-02) 다이브로 이어 붙이기. 게이트는 행성 간 이동에만, 돌아가기는 카메라만.
+
+
+## 4~10차 보완 (시연 의견 반영, 2026-12-02)
+설계 대안을 새로 내지 않고 사용자 시연 의견을 바로 고친 회차들. 각 회차의 내용과 이유는 spec.md 끝의 4~10차 보완 메모에 있다.
+- 4 · 5차: 별 줄무늬 · 화면 번쩍임 없앰 → 빛줄기 → 다이브 → 게이트 빛이 이어지는 것만 남김.
+- 6 · 7차: 교체 때 크기가 튐 → 게이트 · 도착 지점을 착륙 행성의 축소판 자리(외형 아래)에 두고, 크기는 평소 0.5로 두되 카메라가 멀 때만 착륙 행성 비율로 바꿈.
+- 8 · 9차: 게이트로 갈 때와 나올 때 모두 입구 가운데를 지남(`GatePath` 3차 베지어).
+- 10차: 화면 꺾임 · 떨림 → 게이트로 가는 장면은 고정 구도(`CM_Chase` 지움), 나오는 길은 착륙 방향으로 들어오게 굽힘, 방향은 곡선 위에서 다시 계산.
+- 마무리: 코드 정리(경로 계산을 `GatePath`로 분리, 게이트 없을 때 분기 제거, 조정 수치를 `WarpSettings`로).
+
+## 수정 파일 (4차 이후 추가)
+| 구분 | 파일 |
+|---|---|
+| 신규 | Assets/Scripts/Runtime/Expedition/GatePath.cs, Assets/Tests/EditMode/GatePathTests.cs |
+| 삭제 | Assets/Scripts/Runtime/Expedition/WarpEffects.cs (Unity로 지움) |
+| 수정 | ExpeditionDirector.cs, ExpeditionCameraRig.cs, WarpSettings.cs, WarpSequence.cs, WarpGate.cs, WarpPhaseEnum.cs, WarpEventsEnum.cs, ProbeMover.cs, 테스트 2개, Main.unity (`WarpStreaks` · 번쩍임 이미지 · `CM_Chase` · `ChaseLookTarget` 지움, 게이트 · 도착 지점 자리) |
+
+## 승인 (4차 이후)
+- [x] 승인 (날짜: 2026-12-02) 리뷰 W-006 지적 뒤 사용자 답 "셋 다 넣기" — GatePath.cs · GatePathTests.cs 추가, WarpEffects.cs 삭제를 범위에 넣음.
